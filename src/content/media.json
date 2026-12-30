@@ -312,41 +312,6 @@
       "src": "/media/future-mosque/01.webp",
       "width": 1024,
       "height": 576
-    },
-    {
-      "src": "/media/future-mosque/02.webp",
-      "width": 1200,
-      "height": 1000
-    },
-    {
-      "src": "/media/future-mosque/03.webp",
-      "width": 1024,
-      "height": 576
-    },
-    {
-      "src": "/media/future-mosque/04.webp",
-      "width": 1024,
-      "height": 576
-    },
-    {
-      "src": "/media/future-mosque/05.webp",
-      "width": 1024,
-      "height": 576
-    },
-    {
-      "src": "/media/future-mosque/06.webp",
-      "width": 1200,
-      "height": 1000
-    },
-    {
-      "src": "/media/future-mosque/07.webp",
-      "width": 1200,
-      "height": 1100
-    },
-    {
-      "src": "/media/future-mosque/08.webp",
-      "width": 1024,
-      "height": 576
     }
   ],
   "islamic-festival": [
@@ -480,6 +445,83 @@
       "src": "/media/people/06.webp",
       "width": 768,
       "height": 1024
+    }
+  ],
+  "new-building": [
+    {
+      "src": "/media/new-building/01.webp",
+      "width": 471,
+      "height": 893
+    },
+    {
+      "src": "/media/new-building/02.webp",
+      "width": 471,
+      "height": 832
+    },
+    {
+      "src": "/media/new-building/03.webp",
+      "width": 471,
+      "height": 833
+    },
+    {
+      "src": "/media/new-building/04.webp",
+      "width": 471,
+      "height": 833
+    },
+    {
+      "src": "/media/new-building/05.webp",
+      "width": 471,
+      "height": 833
+    },
+    {
+      "src": "/media/new-building/06.webp",
+      "width": 471,
+      "height": 833
+    },
+    {
+      "src": "/media/new-building/07.webp",
+      "width": 471,
+      "height": 833
+    },
+    {
+      "src": "/media/new-building/08.webp",
+      "width": 471,
+      "height": 833
+    },
+    {
+      "src": "/media/new-building/09.webp",
+      "width": 471,
+      "height": 832
+    },
+    {
+      "src": "/media/new-building/10.webp",
+      "width": 471,
+      "height": 833
+    },
+    {
+      "src": "/media/new-building/11.webp",
+      "width": 471,
+      "height": 833
+    },
+    {
+      "src": "/media/new-building/12.webp",
+      "width": 471,
+      "height": 832
+    },
+    {
+      "src": "/media/new-building/13.webp",
+      "width": 471,
+      "height": 714
+    },
+    {
+      "src": "/media/new-building/14.webp",
+      "width": 471,
+      "height": 833
+    },
+    {
+      "src": "/media/new-building/15.webp",
+      "width": 471,
+      "height": 833
     }
   ]
 }

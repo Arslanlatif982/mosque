@@ -7,7 +7,8 @@ import { photos, site } from "@/content/site";
 export const metadata = infoMetadata("mosque");
 
 export default function Page() {
-  const [current, future, old] = photos("mosque");
+  const [current, , old] = photos("mosque");
+  const future = photos("future-mosque")[0];
   return (
     <InfoPage slug="mosque" gallery={false}>
       <ul className="services">

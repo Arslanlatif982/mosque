@@ -19,7 +19,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const open = donationsOpen();
   const amount = typeof query.amount === "string" ? query.amount : String(appeal.defaultAmount);
   const cause = query.cause === "general" ? "general" : "future";
-  const [exterior, ...interiors] = photos("future-mosque");
+  const exterior = photos("future-mosque")[0];
   return (
     <main id="main">
       <section className="give-hero">
@@ -38,7 +38,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         <section>
           <h2>What you are helping to build</h2>
           <p className="lead">{appeal.designs}</p>
-          <Gallery images={interiors.slice(0, 6)} />
+          <Gallery images={photos("new-building")} variant="designs" />
         </section>
         <section className="news">
           <article>

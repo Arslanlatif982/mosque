@@ -12,8 +12,8 @@ import { appeal, photos, services, site } from "@/content/site";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
-  const designs = photos("future-mosque");
-  const [exterior, prayerHall] = designs;
+  const designs = photos("new-building");
+  const exterior = photos("future-mosque")[0];
   const group = photos("about-us")[1];
   return (
     <main id="main">
@@ -24,7 +24,7 @@ export default function Home() {
             <p>{appeal.intro}</p>
             <Progress cause={appeal.causes[0]!} />
           </div>
-          <Arcade images={[designs[5], prayerHall, designs[3]].filter((p) => p !== undefined)} />
+          <Arcade images={[designs[4], designs[0], designs[3]].filter((p) => p !== undefined)} />
           <QuickGive />
         </div>
       </section>

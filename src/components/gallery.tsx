@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { Photo } from "@/content/site";
 
-export function Gallery({ images }: { images: Photo[] }) {
+export function Gallery({ images, variant = "photos" }: { images: Photo[]; variant?: "photos" | "designs" }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
   if (!images.length) return null;
@@ -13,7 +13,7 @@ export function Gallery({ images }: { images: Photo[] }) {
 
   return (
     <>
-      <ul className="gallery">
+      <ul className={`gallery ${variant}`}>
         {images.map((p, i) => (
           <li key={p.src}>
             <button

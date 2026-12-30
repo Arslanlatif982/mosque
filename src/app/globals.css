@@ -131,6 +131,11 @@ h2 + .services { margin-top: 2rem; }
 .gallery button { display: block; width: 100%; padding: 0; border: 0; background: var(--mist); overflow: hidden; border-radius: 4px; cursor: zoom-in; }
 .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: opacity 0.2s; }
 .gallery button:hover img { opacity: 0.86; }
+.designs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.75rem 1.25rem; padding: clamp(1rem, 4vw, 3rem); background: var(--emerald); border-radius: 4px; }
+.designs button { border-radius: 0; -webkit-mask: var(--arch) center / 100% 100% no-repeat; mask: var(--arch) center / 100% 100% no-repeat; }
+.designs button:focus-visible { outline: 0; }
+.designs li:has(button:focus-visible) { outline: 3px solid var(--gold); outline-offset: 3px; }
+.designs img { aspect-ratio: 100 / 170; }
 .lightbox { width: fit-content; max-width: 94vw; max-height: 94dvh; padding: 0; border: 0; background: var(--pine); color: #fff; overflow: hidden; }
 .lightbox::backdrop { background: rgb(4 22 17 / 0.88); }
 .lightbox img { width: auto; max-width: 94vw; max-height: calc(94dvh - 3.5rem); object-fit: contain; margin-inline: auto; }
@@ -152,6 +157,7 @@ h2 + .services { margin-top: 2rem; }
 .prose > * + h2 { margin-top: 2.25rem; }
 .prose ul { padding-left: 1.2rem; list-style: disc; }
 .prose li::marker { color: var(--bronze); }
+.exterior { border-radius: 4px; }
 .lead { max-width: 42rem; margin-top: 0.75rem; color: var(--soft); }
 .people { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem; font-family: var(--font-display), serif; font-size: 1.3rem; }
 .people img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; margin-bottom: 0.6rem; }
@@ -256,6 +262,7 @@ tr[aria-current] { background: var(--mist); }
   .gallery, .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .services, .values, .pair, .checks, .footer-grid { grid-template-columns: minmax(0, 1fr); }
   .choices.five { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .designs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem 0.6rem; }
   .choices.five label:last-child { grid-column: span 2; }
   .quick-give { grid-template-columns: 1fr; justify-items: start; }
   .quick-give .choices, .quick-give .button { width: 100%; }

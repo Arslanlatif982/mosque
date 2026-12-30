@@ -22,10 +22,36 @@ const labels: Record<string, string> = {
   mosque: "Inverclyde Muslim Centre",
   };
 
+const newBuilding = [
+  "mihrab with patterned tile columns",
+  "prayer hall windows and carpet",
+  "prayer hall looking towards the mihrab",
+  "prayer hall with a tall window",
+  "entrance wall with an archway picture and shelves",
+  "shelves and an archway picture",
+  "mihrab seen from the side",
+  "prayer hall ceiling and windows",
+  "panelled wall and patterned carpet",
+  "white wall panelling",
+  "marble column and hanging lights",
+  "marble column in the prayer hall",
+  "wall with hanging lights",
+  "prayer hall seen past a marble column",
+  "ceiling with inset lighting",
+];
+
 export function photos(page: string): Photo[] {
   const list = (media as Record<string, { src: string; width: number; height: number }[]>)[page] ?? [];
   const label = labels[page] ?? "Inverclyde Muslim Centre";
-  return list.map((p, i) => ({ ...p, alt: `${label}, photo ${i + 1} of ${list.length}` }));
+  return list.map((p, i) => ({
+    ...p,
+    alt:
+      page === "new-building" && newBuilding[i]
+        ? `3D design for the new building: ${newBuilding[i]}`
+        : list.length > 1
+          ? `${label}, photo ${i + 1} of ${list.length}`
+          : label,
+  }));
 }
 
 const peopleOrder = ["Mohammed Akhtar", "Hamid Akhtar", "Abdul Wajid", "Rana Saleem", "Abdul Wahid", "Imam Bilal"];
