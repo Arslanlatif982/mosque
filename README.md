@@ -1,0 +1,33 @@
+# Inverclyde Muslim Centre website
+
+Next.js site for imcgreenock.co.uk, converted from the Lovable design. The new building appeal leads the home and donation pages.
+
+## Run it
+
+```sh
+npm install
+npm run dev
+```
+
+`npm test` checks the form, donation and prayer time rules. `npm run build` makes the production build.
+
+## Change the content
+
+| What | Where |
+| --- | --- |
+| Contact details, team, prayer timetable, appeal text, totals, bank details, appeal video | `src/content/site.ts` |
+| Page wording | `src/content/pages.ts` |
+| Photos | `public/media`, listed in `src/content/media.json` |
+| Videos and the volunteer policy | `public/files` |
+
+`npm run media` downloads the photos listed in `scripts/media-sources.json` again. It rewrites `media.json`, so it only suits photos that are still online.
+
+Fundraising progress, bank details, the appeal video and prayer times stay hidden until real values are added.
+
+## Switch features on
+
+The site runs without any settings. Copy the names from `.env.example` into Vercel under Project > Settings > Environment Variables, then redeploy.
+
+- **Card donations:** `STRIPE_SECRET_KEY`. Start with a test key. Until it is set, the donation page asks people to email or call.
+- **Contact and volunteer forms:** Supabase, Resend, or both. Until one is set, the forms tell people to phone or email. The Supabase tables are in `supabase/schema.sql`.
+- **Web address:** `NEXT_PUBLIC_SITE_URL`, once the domain is connected.
