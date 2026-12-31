@@ -208,7 +208,7 @@ export const burialStory = {
   message: "It’s such a relief to know we have a place ready for our family if we ever need it. May Allah protect us all and grant us peace.",
   messageFrom: "From the message shared with our community",
   photoCaption: "Preparing the burial area",
-  portrait: "/media/muslim-burial-area/yaqub-zaki.webp",
+  portrait: "/media/muslim-burial-area/dr-yaqub-zaki.webp",
   name: "Dr Yaqub Zaki",
   years: "1934 to 2026",
   life: `Dr Yaqub Zaki was born James Dickie in 1934. He embraced Islam in 1950, while still a teenager, and is remembered as the first Muslim in Greenock.

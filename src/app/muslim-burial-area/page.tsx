@@ -25,7 +25,7 @@ export default function Page() {
       <section className="life">
         <div className="memorial">
           <div className="arch">
-            <Image src={burialStory.portrait} alt={burialStory.name} fill sizes="304px" />
+            <Image src={burialStory.portrait} alt={`${burialStory.name} in an armchair, holding a book`} fill unoptimized />
           </div>
           <p lang="ar" dir="rtl">إنا لله وإنا إليه راجعون</p>
           <p>{burialStory.name}</p>
