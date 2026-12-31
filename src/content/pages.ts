@@ -101,7 +101,7 @@ Muslim funerals call for a burial space of their own, and Inverclyde did not hav
 
 ## The burial area opens
 
-That request has been answered. There is now a dedicated Muslim burial area in Greenock Cemetery, and the first funeral took place there in December 2026.
+That request has been answered. There is now a dedicated Muslim burial area in Greenock Cemetery, and the first funeral took place there in December 2026. When the centre shared the news that it was ready to use, only a little work remained on the drainage and headstone.
 
 The centre thanks Martin McCluskey MP, Provost Drew McKenzie and Inverclyde Council for their support in securing and creating it, and everyone in the community who helped.`,
   },
@@ -205,6 +205,9 @@ export const burialStory = {
   summary:
     "Greenock Cemetery now has a dedicated Muslim burial area. Dr Yaqub Zaki, known as Greenock’s first Muslim, was the first to be laid to rest there.",
   link: "Read the story",
+  message: "It’s such a relief to know we have a place ready for our family if we ever need it. May Allah protect us all and grant us peace.",
+  messageFrom: "From the message shared with our community",
+  photoCaption: "Preparing the burial area",
   name: "Dr Yaqub Zaki",
   years: "1934 to 2026",
   life: `Dr Yaqub Zaki was born James Dickie in 1934. He embraced Islam in 1950, while still a teenager, and is remembered as the first Muslim in Greenock.

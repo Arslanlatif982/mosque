@@ -1,12 +1,27 @@
+import Image from "next/image";
 import { Prose } from "@/components/blocks";
 import { InfoPage, infoMetadata } from "@/components/info-page";
 import { burialStory } from "@/content/pages";
+import { photos } from "@/content/site";
 
 export const metadata = infoMetadata("muslim-burial-area");
 
 export default function Page() {
+  const photo = photos("muslim-burial-area")[0];
   return (
     <InfoPage slug="muslim-burial-area" gallery={false}>
+      <section className="split community-news">
+        {photo && (
+          <figure>
+            <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 860px) 100vw, 560px" />
+            <figcaption>{burialStory.photoCaption}</figcaption>
+          </figure>
+        )}
+        <figure>
+          <blockquote>{burialStory.message}</blockquote>
+          <figcaption>{burialStory.messageFrom}</figcaption>
+        </figure>
+      </section>
       <section className="life">
         <div className="arch">
           <p lang="ar" dir="rtl">إنا لله وإنا إليه راجعون</p>
