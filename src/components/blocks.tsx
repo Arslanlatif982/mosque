@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
-import { appeal, portrait, site, type Cause } from "@/content/site";
+import { appeal, portrait, roles, site, type Cause } from "@/content/site";
 
 export function PageHead({ title, intro }: { title: string; intro?: string }) {
   return (
@@ -74,6 +74,7 @@ export function PeopleList({ names }: { names: string[] }) {
           <li key={name}>
             {photo && <Image src={photo.src} alt="" width={photo.width} height={photo.height} sizes="(max-width: 640px) 50vw, 220px" />}
             {name}
+            {roles[name] && <span>{roles[name]}</span>}
           </li>
         );
       })}

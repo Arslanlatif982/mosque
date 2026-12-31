@@ -162,6 +162,8 @@ h2 + .services { margin-top: 2rem; }
 .lead { max-width: 42rem; margin-top: 0.75rem; color: var(--soft); }
 .people { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem; font-family: var(--font-display), serif; font-size: 1.3rem; }
 .people img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; margin-bottom: 0.6rem; }
+.people span { display: block; font: 400 1rem/1.5 var(--font-body), sans-serif; color: var(--soft); }
+@media (min-width: 861px) { .people:has(li:nth-child(6)) { grid-template-columns: repeat(6, minmax(0, 1fr)); font-size: 1.2rem; } }
 h2 + .people { margin-top: 1.5rem; }
 .values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2rem; }
 .values dt { font-family: var(--font-display), serif; font-size: 1.4rem; }

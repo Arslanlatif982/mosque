@@ -56,6 +56,7 @@ export function photos(page: string): Photo[] {
 }
 
 const peopleOrder = ["Mohammed Akhtar", "Hamid Akhtar", "Abdul Wajid", "Rana Saleem", "Abdul Wahid", "Imam Bilal"];
+export const roles: Record<string, string> = { "Mohammed Akhtar": "Chairman" };
 export const portrait = (name: string) => photos("people")[peopleOrder.indexOf(name)];
 
 export type Cause = {
@@ -119,7 +120,7 @@ export const site = {
     "I agree to IMC contacting me regarding this volunteering opportunity via WhatsApp",
   ],
   team: ["Mohammed Akhtar", "Hamid Akhtar", "Abdul Wajid", "Rana Saleem", "Abdul Wahid"],
-  collaborators: ["Imam Bilal", "Hamid Akhtar", "Abdul Wajid", "Rana Saleem", "Abdul Wahid"],
+  collaborators: ["Mohammed Akhtar", "Imam Bilal", "Hamid Akhtar", "Abdul Wajid", "Rana Saleem", "Abdul Wahid"],
 };
 
 export const appeal = {
@@ -205,6 +206,7 @@ export const nav = [
     ],
   },
   { title: "Prayer Times", path: "/prayer-times" },
+  { title: "Burial Area", path: "/muslim-burial-area" },
   { title: "Media", path: "/media" },
   { title: "About Us", path: "/about-us" },
   { title: "Contact", path: "/contact" },
