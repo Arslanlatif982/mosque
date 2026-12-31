@@ -23,7 +23,7 @@ Promoting Islamic values through education, events, and community activities.`,
       "IMC Mosque is a welcoming place of worship and community for people of all backgrounds. We provide space for daily prayers, Jumu’ah, learning, and community activities, fostering faith, unity, and understanding across Inverclyde.",
     body: `## Funeral services
 
-Please contact the centre for guidance on funeral arrangements.`,
+Please [contact the centre](/contact) for guidance on funeral arrangements. Greenock Cemetery now has [a dedicated Muslim burial area](/muslim-burial-area).`,
   },
   "children-classes": {
     title: "Children’s classes",
@@ -91,6 +91,19 @@ Through these ongoing efforts, IMC strives to promote generosity, inclusion, and
     body: `Inverclyde Muslim Centre is proud to work closely with local authorities, Police Scotland, councillors, MPs, and MSPs to discuss community issues and seek their guidance. Together, we aim to improve cooperation with all communities and continue building Inverclyde as a strong, inclusive, and multicultural society.
 
 [Contact us](/contact)`,
+  },
+  "muslim-burial-area": {
+    title: "A Muslim burial area in Greenock",
+    intro: "The community asked for a place to bury its loved ones close to home. Greenock Cemetery now has one.",
+    body: `## A need close to home
+
+Muslim funerals call for a burial space of their own, and Inverclyde did not have one. Families who wanted a traditional burial had to travel to Glasgow. In 2024 the centre’s committee asked Inverclyde Council to set land aside, so that people could be laid to rest in the place where they had lived.
+
+## The burial area opens
+
+That request has been answered. There is now a dedicated Muslim burial area in Greenock Cemetery, and the first funeral took place there in December 2026.
+
+The centre thanks Martin McCluskey MP, Provost Drew McKenzie and Inverclyde Council for their support in securing and creating it, and everyone in the community who helped.`,
   },
   "about-us": {
     title: "Our story and community bonds",
@@ -185,6 +198,26 @@ Under data protection law, you have the right to:
 
 To exercise your rights or raise concerns, please contact IMC at the details above. You may also contact the Information Commissioner’s Office (ICO) via [www.ico.org.uk](https://www.ico.org.uk).`,
   },
+};
+
+export const burialStory = {
+  title: "Our community has its own burial area",
+  summary:
+    "Greenock Cemetery now has a dedicated Muslim burial area. Dr Yaqub Zaki, known as Greenock’s first Muslim, was the first to be laid to rest there.",
+  link: "Read the story",
+  name: "Dr Yaqub Zaki",
+  years: "1934 to 2026",
+  life: `Dr Yaqub Zaki was born James Dickie in 1934. He embraced Islam in 1950, while still a teenager, and is remembered as the first Muslim in Greenock.
+
+He became a scholar of Islamic architecture, theology and the history of Muslim Spain. He lectured in Islamic studies at Lancaster University, was a visiting lecturer at Harvard, and spoke Arabic, Spanish and Portuguese.
+
+Later in life he returned to Greenock and worked with Inverclyde Muslim Centre. Local Islamic faith leaders looked after him in his last years. He had no known surviving relatives, so the centre arranged his funeral according to the wishes he had shared with us.
+
+The first Muslim in Greenock became the first person laid to rest in its Muslim burial area. May Allah have mercy on him and grant him Jannah. Ameen.`,
+  sources: [
+    ["Greenock Telegraph, 29 December 2026", "https://www.greenocktelegraph.co.uk/news/26841726.greenocks-first-muslim-buried-new-burial-area/"],
+    ["Crescent International, 30 December 2026", "https://crescentinternational.substack.com/p/dr-yaqub-zaki-former-contributor"],
+  ],
 };
 
 export const values = [

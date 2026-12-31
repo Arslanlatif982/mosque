@@ -5,6 +5,7 @@ import { Progress, Video } from "@/components/blocks";
 import { DonationForm } from "@/components/donation-form";
 import { Gallery } from "@/components/gallery";
 import { Share } from "@/components/share";
+import { burialStory } from "@/content/pages";
 import { appeal, photos, site } from "@/content/site";
 import { donationsOpen, siteUrl } from "@/lib/config";
 
@@ -47,8 +48,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
             <Link href="/donate?cause=general#give">Give to the General Mosque Fund</Link>
           </article>
           <article>
-            <h2>The graveyard appeal is complete</h2>
-            <p>The appeal for a Muslim graveyard space has been achieved. Thank you to everyone who supported it.</p>
+            <h2>What we have achieved together</h2>
+            <p>Our appeal for a graveyard space has succeeded. {burialStory.summary}</p>
+            <Link href="/muslim-burial-area">{burialStory.link}</Link>
           </article>
         </section>
         <section className="questions">

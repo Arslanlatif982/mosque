@@ -18,6 +18,7 @@ export function Footer() {
             <Link href="/mosque">Our mosque</Link>
             <Link href="/services">Our services</Link>
             <Link href="/prayer-times">Prayer times</Link>
+            <Link href="/muslim-burial-area">Muslim burial area</Link>
             <Link href="/about-us">About us</Link>
           </div>
           <div>

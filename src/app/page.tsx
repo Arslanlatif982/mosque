@@ -6,7 +6,7 @@ import { Progress } from "@/components/blocks";
 import { Gallery } from "@/components/gallery";
 import { TodayPrayers } from "@/components/prayer-times";
 import { QuickGive } from "@/components/quick-give";
-import { ramadanUpdate } from "@/content/pages";
+import { burialStory, ramadanUpdate } from "@/content/pages";
 import { appeal, photos, services, site } from "@/content/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -76,7 +76,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap section news">
+      <section className="wrap section news three">
+        <article>
+          <h2>{burialStory.title}</h2>
+          <p>{burialStory.summary}</p>
+          <Link href="/muslim-burial-area">{burialStory.link}</Link>
+        </article>
         <article>
           <h2>{ramadanUpdate.title}</h2>
           <p>{ramadanUpdate.summary}</p>
