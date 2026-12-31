@@ -117,7 +117,7 @@ if point "$new" && healthy; then
 else
   echo "$id did not start" >&2
   echo "$id" > "$WEB/.failed"
-  if [[ -n $old && -d $old ]]; then point "$old"; healthy && echo "The previous version is back" >&2; fi
+  if [[ -n $old && -d $old ]]; then point "$old"; healthy && echo "The previous version is back" >&2; else rm -f "$WEB/current"; fi
   rm -rf "$new"
   exit 1
 fi
@@ -188,7 +188,7 @@ NGINX
   systemctl reload nginx
 fi
 
-code=$(curl -sk -o /dev/null -m 20 -w '%{http_code}' --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/" || true)
+code=$(curl -sk --noproxy "$DOMAIN" -o /dev/null -m 20 -w '%{http_code}' --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/" || true)
 [[ $code == 200 ]] || stop "the website runs, but nginx answered '$code' for $DOMAIN. Send this message to Claude"
 
 printf '\nDONE: https://%s is ready. New versions from GitHub appear by themselves.\n' "$DOMAIN"
