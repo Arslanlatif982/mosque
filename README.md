@@ -33,3 +33,9 @@ The site runs without any settings. Copy the names from `.env.example` into Verc
 - **Card donations:** `STRIPE_SECRET_KEY`. Start with a test key. Until it is set, the donation page asks people to email or call.
 - **Contact and volunteer forms:** Supabase, Resend, or both. Until one is set, the forms tell people to phone or email. The Supabase tables are in `supabase/schema.sql`.
 - **Web address:** `NEXT_PUBLIC_SITE_URL`, once the domain is connected.
+
+## Hosting on your own server
+
+`deploy/server-setup.sh` prepares a Linux server with nginx (run once, as root). It makes a `mosque` user, `/var/www/mosque`, a service and an nginx site. After that, `.github/workflows/deploy.yml` tests, builds and publishes every update to `main`, and goes back to the previous version if the new one does not start.
+
+GitHub needs three Actions secrets (`SERVER_HOST`, `SERVER_KEY`, `SERVER_KNOWN_HOSTS`) and the Actions variable `SERVER_DEPLOY` set to `on`. Set `SERVER_PORT` only if SSH does not use port 22. Keys for the site itself, such as `STRIPE_SECRET_KEY`, go in `/etc/mosque.env` on the server, followed by `systemctl restart mosque`.

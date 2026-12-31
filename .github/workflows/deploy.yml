@@ -1,0 +1,49 @@
+name: Publish to server
+
+# Runs on every update to main once the repository variable SERVER_DEPLOY is set to "on".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: vars.SERVER_DEPLOY == 'on' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx next typegen && npm run typecheck
+      - run: npm test
+      - name: Build
+        env:
+          SERVER_BUILD: "1"
+          NEXT_PUBLIC_SITE_URL: https://mosque.devnstage.xyz
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: bash deploy/package.sh site.tar.gz
+      - name: Publish
+        env:
+          HOST: ${{ secrets.SERVER_HOST }}
+          PORT: ${{ vars.SERVER_PORT || '22' }}
+          KEY: ${{ secrets.SERVER_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SERVER_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          (umask 077; printf '%s\n' "$KEY" > ~/.ssh/key; printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known)
+          ssh -i ~/.ssh/key -p "$PORT" -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known -o HostKeyAlias=server \
+            -o HostKeyAlgorithms=ssh-ed25519 "mosque@$HOST" "$GITHUB_SHA-$GITHUB_RUN_ID$GITHUB_RUN_ATTEMPT" < site.tar.gz
