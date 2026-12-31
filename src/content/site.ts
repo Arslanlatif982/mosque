@@ -94,7 +94,10 @@ export const site = {
   ramadanVideo: "/files/ramadan-2026.mp4",
   footer: "Where Muslims find faith, community, and belonging",
   prayers: ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"],
-  /** Add the centre's verified timetable here. Prayer times appear on the site once it is filled in. */
+  /** The centre's own Masjidbox page. Shown on the prayer times page, and updated there by the centre. */
+  prayerBoard: "https://masjidbox.com/prayer-times/inverclyde-muslim-centre",
+  /** Optional monthly timetable. When filled in, it is shown instead of the Masjidbox page.
+      Do not copy the one on the old website: its times are for London, not Greenock. */
   timetable: [] as PrayerDay[],
   volunteerAreas: [
     "Housekeeping",

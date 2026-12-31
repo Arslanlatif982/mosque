@@ -16,10 +16,13 @@ export default function Page() {
             <MonthTable />
           </>
         ) : (
-          <div className="card notice">
-            <h2>Our timetable is being added</h2>
-            <p>For today’s prayer and iqamah times, call <a href={site.phoneHref}>{site.phone}</a> or ask in our <a href={site.whatsapp} target="_blank" rel="noreferrer">WhatsApp community</a>.</p>
-          </div>
+          <section>
+            <h2>Today at the centre</h2>
+            <iframe className="prayer-board" src={site.prayerBoard} title="Today’s prayer and iqamah times at Inverclyde Muslim Centre" />
+            <p>
+              Times not showing? <a href={site.prayerBoard} target="_blank" rel="noreferrer">Open today’s times on Masjidbox</a> or call <a href={site.phoneHref}>{site.phone}</a>.
+            </p>
+          </section>
         )}
       </div>
       <AppealBand />

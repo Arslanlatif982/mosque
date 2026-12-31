@@ -22,7 +22,7 @@ npm run dev
 
 `npm run media` downloads the photos listed in `scripts/media-sources.json` again. It rewrites `media.json`, so it only suits photos that are still online.
 
-Fundraising progress, bank details, the appeal video and prayer times stay hidden until real values are added.
+Fundraising progress, bank details and the appeal video stay hidden until real values are added. Prayer times come from the centre’s Masjidbox page (`prayerBoard` in `src/content/site.ts`).
 
 ## Switch features on
 
