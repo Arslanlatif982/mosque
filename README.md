@@ -36,6 +36,8 @@ The site runs without any settings. Copy the names from `.env.example` into Verc
 
 ## Hosting on your own server
 
+The site runs at https://mosque.devnstage.xyz.
+
 `deploy/server-setup.sh` prepares a Linux server with nginx (run once, as root). It makes a `mosque` user, `/var/www/mosque`, a service and an nginx site, and leaves other websites alone.
 
 After every update to `main`, `.github/workflows/deploy.yml` tests and builds the site and attaches it to a GitHub release. The server checks for a new release every minute, installs it, and goes back to the previous version if the new one does not start. No keys are stored in GitHub. This relies on the repository being public.
