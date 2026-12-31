@@ -15,14 +15,16 @@ npm run dev
 
 | What | Where |
 | --- | --- |
-| Contact details, team, prayer timetable, appeal text, totals, bank details, appeal video | `src/content/site.ts` |
+| Contact details, team, appeal text, totals, bank details, appeal video | `src/content/site.ts` |
 | Page wording | `src/content/pages.ts` |
 | Photos | `public/media`, listed in `src/content/media.json` |
 | Videos and the volunteer policy | `public/files` |
 
 `npm run media` downloads the photos listed in `scripts/media-sources.json` again. It rewrites `media.json`, so it only suits photos that are still online.
 
-Fundraising progress, bank details and the appeal video stay hidden until real values are added. Prayer times come from the centre’s Masjidbox page (`prayerBoard` in `src/content/site.ts`).
+Fundraising progress, bank details and the appeal video stay hidden until real values are added. 
+
+Prayer times are read every hour from the timetable on imcgreenock.co.uk (`src/lib/timetable.ts`), with a saved copy in `src/content/timetable.json` if that page cannot be reached. That timetable is calculated for London, without British Summer Time. Correct the location there and this site follows. Before moving the domain to this site, choose a new source, because the old page will be gone.
 
 ## Switch features on
 

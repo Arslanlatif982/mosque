@@ -11,6 +11,9 @@ export function londonNow(now = new Date()) {
   return { date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour}:${p.minute}` };
 }
 
+/** "16:03" as "4:03 pm". */
+export const clock = (t: string) => `${Number(t.slice(0, 2)) % 12 || 12}${t.slice(2)} ${t < "12" ? "am" : "pm"}`;
+
 const minutes = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
 
 /** The next prayer still to begin today, or tomorrow's Fajr. Sunrise is not a prayer. */

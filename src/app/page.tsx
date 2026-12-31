@@ -5,13 +5,19 @@ import { Arcade } from "@/components/arches";
 import { Progress } from "@/components/blocks";
 import { Gallery } from "@/components/gallery";
 import { TodayPrayers } from "@/components/prayer-times";
+import { londonNow } from "@/lib/prayer";
+import { getTimetable } from "@/lib/timetable";
 import { QuickGive } from "@/components/quick-give";
 import { burialStory, ramadanUpdate } from "@/content/pages";
 import { appeal, photos, services, site } from "@/content/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-export default function Home() {
+export const revalidate = 3600;
+
+export default async function Home() {
+  const today = londonNow().date;
+  const days = (await getTimetable()).filter((d) => d.date >= today).slice(0, 3);
   const designs = photos("new-building");
   const exterior = photos("future-mosque")[0];
   const group = photos("about-us")[1];
@@ -31,7 +37,7 @@ export default function Home() {
 
       <section className="visit" aria-label="Prayer and visiting">
         <div className="wrap">
-          <TodayPrayers />
+          <TodayPrayers days={days} />
           <p>Five daily prayers and Friday Jumu’ah at {site.address}</p>
           <div>
             <Link href="/prayer-times">Prayer times</Link>
