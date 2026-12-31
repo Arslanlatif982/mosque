@@ -23,7 +23,10 @@ export default function Page() {
         </figure>
       </section>
       <section className="life">
-        <div className="arch">
+        <div className="memorial">
+          <div className="arch">
+            <Image src={burialStory.portrait} alt={burialStory.name} fill sizes="304px" />
+          </div>
           <p lang="ar" dir="rtl">إنا لله وإنا إليه راجعون</p>
           <p>{burialStory.name}</p>
           <p>{burialStory.years}</p>
