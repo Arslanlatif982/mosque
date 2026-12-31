@@ -1,13 +1,13 @@
-name: Publish to server
+name: Publish for server
 
-# Runs on every update to main once the repository variable SERVER_DEPLOY is set to "on".
+# Tests and builds every update to main. The server checks for a new version every minute.
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: publish
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   publish:
-    if: vars.SERVER_DEPLOY == 'on' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -37,13 +37,11 @@ jobs:
         run: bash deploy/package.sh site.tar.gz
       - name: Publish
         env:
-          HOST: ${{ secrets.SERVER_HOST }}
-          PORT: ${{ vars.SERVER_PORT || '22' }}
-          KEY: ${{ secrets.SERVER_KEY }}
-          KNOWN_HOSTS: ${{ secrets.SERVER_KNOWN_HOSTS }}
+          GH_TOKEN: ${{ github.token }}
+          TAG: server-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
-          install -d -m 700 ~/.ssh
-          (umask 077; printf '%s\n' "$KEY" > ~/.ssh/key; printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known)
-          ssh -i ~/.ssh/key -p "$PORT" -o IdentitiesOnly=yes -o BatchMode=yes \
-            -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known -o HostKeyAlias=server \
-            -o HostKeyAlgorithms=ssh-ed25519 "mosque@$HOST" "$GITHUB_SHA-$GITHUB_RUN_ID$GITHUB_RUN_ATTEMPT" < site.tar.gz
+          echo "$TAG $(sha256sum site.tar.gz | cut -d' ' -f1)" > version.txt
+          gh release create "$TAG" site.tar.gz version.txt --target "$GITHUB_SHA" --latest \
+            --title "Website $(date -u +'%Y-%m-%d %H:%M') UTC" --notes "Built from $GITHUB_SHA. The server installs this by itself."
+          gh release list --limit 50 --json tagName --jq '.[].tagName | select(startswith("server-"))' | tail -n +6 |
+            while read -r old; do gh release delete "$old" --yes --cleanup-tag; done

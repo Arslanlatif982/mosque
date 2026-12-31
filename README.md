@@ -36,6 +36,8 @@ The site runs without any settings. Copy the names from `.env.example` into Verc
 
 ## Hosting on your own server
 
-`deploy/server-setup.sh` prepares a Linux server with nginx (run once, as root). It makes a `mosque` user, `/var/www/mosque`, a service and an nginx site. After that, `.github/workflows/deploy.yml` tests, builds and publishes every update to `main`, and goes back to the previous version if the new one does not start.
+`deploy/server-setup.sh` prepares a Linux server with nginx (run once, as root). It makes a `mosque` user, `/var/www/mosque`, a service and an nginx site, and leaves other websites alone.
 
-GitHub needs three Actions secrets (`SERVER_HOST`, `SERVER_KEY`, `SERVER_KNOWN_HOSTS`) and the Actions variable `SERVER_DEPLOY` set to `on`. Set `SERVER_PORT` only if SSH does not use port 22. Keys for the site itself, such as `STRIPE_SECRET_KEY`, go in `/etc/mosque.env` on the server, followed by `systemctl restart mosque`.
+After every update to `main`, `.github/workflows/deploy.yml` tests and builds the site and attaches it to a GitHub release. The server checks for a new release every minute, installs it, and goes back to the previous version if the new one does not start. No keys are stored in GitHub. This relies on the repository being public.
+
+Keys for the site itself, such as `STRIPE_SECRET_KEY`, go in `/etc/mosque.env` on the server, followed by `systemctl restart mosque`.
