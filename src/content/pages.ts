@@ -200,6 +200,26 @@ To exercise your rights or raise concerns, please contact IMC at the details abo
   },
 };
 
+/** Videos and photos from the day of the funeral. Files are in public/media/dr-zaki-funeral. */
+export const funeral = {
+  title: "The day of the funeral",
+  cemetery: "The community came together at Greenock Cemetery to lay Dr Yaqub Zaki to rest.",
+  cemeteryVideos: [
+    ["hearse", "The hearse at the cemetery"],
+    ["coffin", "Carrying the coffin"],
+    ["graveside", "Mourners at the graveside"],
+    ["burial", "Filling the grave"],
+    ["flowers", "Prayers at the grave"],
+  ],
+  flowersPhoto: "Planting flowers on the grave",
+  centreTitle: "At the centre",
+  centre: "People read the Qur’an together and shared a meal.",
+  centreVideos: [
+    ["quran", "Reading the Qur’an"],
+    ["meal", "Sharing a meal"],
+  ],
+} as const;
+
 export const burialStory = {
   title: "Our community has its own burial area",
   summary:

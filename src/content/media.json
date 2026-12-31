@@ -530,5 +530,42 @@
       "width": 682,
       "height": 715
     }
+  ],
+  "dr-zaki-funeral": [
+    {
+      "src": "/media/dr-zaki-funeral/01.webp",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "src": "/media/dr-zaki-funeral/02.webp",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "src": "/media/dr-zaki-funeral/03.webp",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "src": "/media/dr-zaki-funeral/04.webp",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "src": "/media/dr-zaki-funeral/05.webp",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "src": "/media/dr-zaki-funeral/06.webp",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "src": "/media/dr-zaki-funeral/07.webp",
+      "width": 768,
+      "height": 1024
+    }
   ]
 }

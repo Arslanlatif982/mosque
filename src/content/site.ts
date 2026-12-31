@@ -19,6 +19,7 @@ const labels: Record<string, string> = {
   "future-mosque": "3D design concept for the new building",
   "islamic-festival": "Islamic festival at the centre",
   "community-program": "Community programme at the centre",
+  "dr-zaki-funeral": "People sharing a meal at the centre on the day of Dr Yaqub Zaki’s funeral",
   "muslim-burial-area": "Work under way to prepare the Muslim burial area, with a long trench dug across the grass",
   mosque: "Inverclyde Muslim Centre",
   };

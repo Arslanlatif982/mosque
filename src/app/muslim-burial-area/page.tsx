@@ -1,12 +1,24 @@
 import Image from "next/image";
+import { Gallery } from "@/components/gallery";
 import { Prose } from "@/components/blocks";
 import { InfoPage, infoMetadata } from "@/components/info-page";
-import { burialStory } from "@/content/pages";
+import { burialStory, funeral } from "@/content/pages";
 import { photos } from "@/content/site";
 
 export const metadata = infoMetadata("muslim-burial-area");
 
+const moments = (videos: readonly (readonly [string, string])[]) =>
+  videos.map(([file, caption]) => (
+    <figure key={file}>
+      <video controls playsInline preload="none" poster={`/media/dr-zaki-funeral/${file}.webp`} aria-label={caption}>
+        <source src={`/media/dr-zaki-funeral/${file}.mp4`} type="video/mp4" />
+      </video>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  ));
+
 export default function Page() {
+  const [flowers, ...meal] = photos("dr-zaki-funeral");
   const photo = photos("muslim-burial-area")[0];
   return (
     <InfoPage slug="muslim-burial-area" gallery={false}>
@@ -41,6 +53,23 @@ export default function Page() {
             ))}
           </p>
         </div>
+      </section>
+      <section className="funeral">
+        <h2>{funeral.title}</h2>
+        <p>{funeral.cemetery}</p>
+        <div className="moments">
+          {moments(funeral.cemeteryVideos)}
+          {flowers && (
+            <figure>
+              <Gallery images={[{ ...flowers, alt: funeral.flowersPhoto }]} variant="tall" />
+              <figcaption>{funeral.flowersPhoto}</figcaption>
+            </figure>
+          )}
+        </div>
+        <h3>{funeral.centreTitle}</h3>
+        <p>{funeral.centre}</p>
+        <div className="moments">{moments(funeral.centreVideos)}</div>
+        <Gallery images={meal} />
       </section>
     </InfoPage>
   );
