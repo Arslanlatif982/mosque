@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import defaults from "@/content/defaults.json";
-import { brokenLinks, fixedPaths, sections, sitePages, type Content } from "@/content/schema";
+import { brokenLinks, fixedPaths, sectionInfo, sections, sitePages, type Content } from "@/content/schema";
 import { fieldsOf } from "@/lib/fields";
 import { clock, londonNow, nextPrayer, type PrayerDay } from "@/lib/prayer";
 import { cover, parseTimetable, savedTimetable } from "@/lib/timetable";
@@ -96,6 +96,10 @@ describe("editable content", () => {
   it("gives the panel a labelled field for everything", () => {
     const walk = (fields: ReturnType<typeof fieldsOf>): void => fields.forEach((f) => { expect(f.kind && f.label, f.key).toBeTruthy(); if (f.fields) walk(f.fields); });
     for (const key of Object.keys(sections) as (keyof typeof sections)[]) walk(fieldsOf(key));
+  });
+  it("puts every field of a long section in exactly one tab", () => {
+    for (const key of Object.keys(sections) as (keyof typeof sections)[])
+      if (sectionInfo[key].parts) expect(sectionInfo[key].parts!.flatMap((p) => p.keys).sort()).toEqual(fieldsOf(key).map((f) => f.key).sort());
   });
   it("refuses links that run code or point to files outside the site", () => {
     expect(check("general", { map: "javascript:alert(1)" }).success).toBe(false);

@@ -2,8 +2,8 @@
 import { redirect } from "next/navigation";
 import { isSection } from "@/content/schema";
 import { changePassword, requireUser, signIn, signOut } from "@/lib/auth";
-import { deleteMessage } from "@/lib/messages";
-import { earlierVersion, getContent, saveSection, versionOf, type SaveResult } from "@/lib/store";
+import { backend } from "@/lib/backend";
+import { getContent, saveSection, versionOf, type SaveResult } from "@/lib/store";
 
 export type Notice = { ok: boolean; message: string } | null;
 const value = (form: FormData, key: string) => String(form.get(key) ?? "");
@@ -27,7 +27,7 @@ export async function save(key: string, data: unknown, version: string): Promise
 
 export async function restore(_: Notice, form: FormData): Promise<Notice> {
   const user = await requireUser();
-  const earlier = await earlierVersion(value(form, "id"));
+  const earlier = await backend().earlier(value(form, "id"));
   if (!earlier || !isSection(earlier.key)) return { ok: false, message: "That version is no longer kept." };
   const result = await saveSection(earlier.key, earlier.value, versionOf((await getContent())[earlier.key]), user);
   return result.ok ? { ok: true, message: "Restored. The website shows this version now." } : { ok: false, message: result.message.replace("Check the fields marked in red.", "That version does not fit the website any more.") };
@@ -35,7 +35,7 @@ export async function restore(_: Notice, form: FormData): Promise<Notice> {
 
 export async function removeMessage(form: FormData) {
   await requireUser();
-  await deleteMessage(value(form, "id"));
+  await backend().deleteMessage(value(form, "id"));
   redirect("/admin/messages");
 }
 

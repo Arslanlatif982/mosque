@@ -16,7 +16,9 @@ export default async function Page({ params }: { params: Promise<{ section: stri
       key={section}
       section={section}
       title={info.title}
+      about={info.about}
       view={info.view}
+      parts={info.parts}
       fields={fieldsOf(section)}
       initial={content[section] as Record<string, unknown>}
       version={versionOf(content[section])}

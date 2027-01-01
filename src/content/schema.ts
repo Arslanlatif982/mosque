@@ -231,24 +231,56 @@ export type Video = z.infer<typeof videoShape>;
 export type Post = Content["news"]["items"][number];
 export const isSection = (key: string): key is SectionKey => Object.hasOwn(sections, key);
 
-/** Order and names in the panel, and the page each section appears on. */
-export const sectionInfo: Record<SectionKey, { title: string; view: string; group: "Main" | "Pages" | "Whole site" }> = {
-  appeal: { title: "New building appeal", view: "/donate", group: "Main" },
-  news: { title: "News posts", view: "/media", group: "Main" },
-  home: { title: "Home page", view: "/", group: "Pages" },
-  mosque: { title: "Mosque", view: "/mosque", group: "Pages" },
-  future: { title: "Future mosque", view: "/future-mosque", group: "Pages" },
-  services: { title: "Services", view: "/services", group: "Pages" },
-  burial: { title: "Burial area", view: "/muslim-burial-area", group: "Pages" },
-  media: { title: "Media", view: "/media", group: "Pages" },
-  about: { title: "About us", view: "/about-us", group: "Pages" },
-  prayer: { title: "Prayer times", view: "/prayer-times", group: "Pages" },
-  contact: { title: "Contact", view: "/contact", group: "Pages" },
-  volunteer: { title: "Volunteering", view: "/official-imc-volunteering", group: "Pages" },
-  pages: { title: "Other pages", view: "/", group: "Pages" },
-  general: { title: "Contact details", view: "/contact", group: "Whole site" },
-  menu: { title: "Menu and footer", view: "/", group: "Whole site" },
-  people: { title: "People", view: "/about-us", group: "Whole site" },
+type Part = { title: string; keys: string[] };
+type Info = { title: string; about: string; view: string; group: "Main" | "Pages" | "Whole site"; parts?: Part[] };
+/** Order and names in the panel, the page each section appears on, and the tabs that long sections are split into. */
+export const sectionInfo: Record<SectionKey, Info> = {
+  appeal: {
+    title: "New building appeal", about: "What people see when they decide to give.", view: "/donate", group: "Main",
+    parts: [
+      { title: "Appeal", keys: ["heading", "intro", "button", "video"] },
+      { title: "Money", keys: ["amounts", "defaultAmount", "future", "general", "bank"] },
+      { title: "Pictures", keys: ["exterior", "designsTitle", "designsText", "designs"] },
+      { title: "Rest of the page", keys: ["generalTitle", "generalText", "achievedTitle", "achievedText", "achievedLabel", "achievedLink", "questions", "shareTitle"] },
+    ],
+  },
+  news: { title: "News posts", about: "Updates for the home page and the Media page.", view: "/media", group: "Main" },
+  home: {
+    title: "Home page", about: "The first page visitors see.", view: "/", group: "Pages",
+    parts: [
+      { title: "Top", keys: ["arches", "visit", "buildingTitle"] },
+      { title: "Welcome", keys: ["welcomeTitle", "welcomeText", "welcomePhoto"] },
+      { title: "Services and photos", keys: ["servicesTitle", "picturesTitle", "pictures"] },
+    ],
+  },
+  mosque: { title: "Mosque", about: "The centre, its buildings and the people behind it.", view: "/mosque", group: "Pages", parts: [{ title: "Wording", keys: ["title", "intro", "body"] }, { title: "Pictures", keys: ["tiles"] }, { title: "People", keys: ["peopleTitle", "peopleText"] }] },
+  future: { title: "Future mosque", about: "The pictures on this page are under New building appeal.", view: "/future-mosque", group: "Pages" },
+  services: { title: "Services", about: "What the centre offers, here and on the home page.", view: "/services", group: "Pages" },
+  burial: {
+    title: "Burial area", about: "The burial area story, Dr Yaqub Zaki’s life and the funeral.", view: "/muslim-burial-area", group: "Pages",
+    parts: [
+      { title: "Story", keys: ["title", "intro", "body", "photo", "photoCaption", "message", "messageFrom"] },
+      { title: "Life story", keys: ["portrait", "arabic", "name", "years", "lifeTitle", "life", "sources"] },
+      { title: "Funeral", keys: ["funeralTitle", "funeralText", "funeralItems"] },
+      { title: "At the centre", keys: ["centreTitle", "centreText", "centreItems", "centrePhotos"] },
+    ],
+  },
+  media: { title: "Media", about: "Videos and the photo gallery. News posts have their own section.", view: "/media", group: "Pages" },
+  about: {
+    title: "About us", about: "The centre’s story, team and values.", view: "/about-us", group: "Pages",
+    parts: [
+      { title: "Story", keys: ["title", "intro", "body"] },
+      { title: "Team and values", keys: ["teamTitle", "valuesTitle", "valuesText", "values"] },
+      { title: "Photos", keys: ["photos"] },
+    ],
+  },
+  prayer: { title: "Prayer times", about: "The timetable and the words above it.", view: "/prayer-times", group: "Pages" },
+  contact: { title: "Contact page", about: "Headings on the page. The address and phone are under Contact details.", view: "/contact", group: "Pages" },
+  volunteer: { title: "Volunteering", about: "The volunteer page and the choices on its form.", view: "/official-imc-volunteering", group: "Pages", parts: [{ title: "Wording", keys: ["title", "intro", "body"] }, { title: "Form", keys: ["areas", "consents", "policy"] }] },
+  pages: { title: "Other pages", about: "Classes, food programmes, privacy policy and any page you add.", view: "/children-classes", group: "Pages" },
+  general: { title: "Contact details", about: "Address, phone, email and social links, used across the website.", view: "/contact", group: "Whole site" },
+  menu: { title: "Menu and footer", about: "The links at the top and bottom of every page.", view: "/", group: "Whole site", parts: [{ title: "Menu", keys: ["items"] }, { title: "Footer", keys: ["footerHeading", "centreLinks", "involvedLinks"] }] },
+  people: { title: "People", about: "Names, roles and portraits on About us and Mosque.", view: "/about-us", group: "Whole site" },
 };
 
 export const postPath = (p: Post) => p.link || `/media/${p.slug}`;

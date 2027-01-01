@@ -6,6 +6,6 @@ SERVER_BUILD=1 npx next build
 app=.next/standalone
 cp -r public "$app/"
 cp -r .next/static "$app/.next/"
-cp deploy/panel-login.mjs "$app/"
+cp deploy/panel-login.mjs deploy/database-setup.sh "$app/"
 rm -rf "$app/.data"
 tar -czf "$out" -C "$app" .

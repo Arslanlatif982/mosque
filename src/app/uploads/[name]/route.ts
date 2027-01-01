@@ -1,7 +1,7 @@
 import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { Readable } from "node:stream";
-import { dataPath } from "@/lib/store";
+import { dataPath } from "@/lib/paths";
 import { typeOf, uploadName } from "@/lib/uploads";
 
 /** Serves files added in the panel. Videos need the part-by-part answers that Safari asks for. */

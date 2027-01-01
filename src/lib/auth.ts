@@ -1,12 +1,10 @@
 import "server-only";
 import { createHmac, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { dataPath, writeSafely } from "./store";
+import { backend } from "./backend";
 
 /** Logins are made on the server with panel-login.mjs, which writes the same format. */
-type Users = Record<string, string>;
 const COOKIE = "imc-admin";
 const DAYS = 7;
 export const MIN_PASSWORD = 12;
@@ -15,28 +13,11 @@ const hash = (password: string, salt: string) =>
   new Promise<Buffer>((done, fail) => scrypt(password, salt, 32, { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 }, (e, key) => (e ? fail(e) : done(key))));
 const same = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 
-async function readUsers(): Promise<Users> {
-  try {
-    return JSON.parse(await readFile(dataPath("users.json"), "utf8"));
-  } catch (e) {
-    if ((e as NodeJS.ErrnoException).code === "ENOENT") return {};
-    throw e;
-  }
-}
+const readUsers = () => backend().users();
 export const hasUsers = async () => Object.keys(await readUsers()).length > 0;
 
-async function secret() {
-  const file = dataPath("secret");
-  try {
-    return await readFile(file, "utf8");
-  } catch {
-    await mkdir(dataPath(), { recursive: true, mode: 0o700 });
-    await writeFile(file, randomBytes(32).toString("hex"), { mode: 0o600, flag: "wx" }).catch(() => {});
-    return readFile(file, "utf8");
-  }
-}
 /** The stored password is part of the signature, so changing it signs every device out. */
-const sign = async (user: string, until: string, stored: string) => createHmac("sha256", await secret()).update(`${user}\n${until}\n${stored}`).digest("hex");
+const sign = async (user: string, until: string, stored: string) => createHmac("sha256", await backend().secret()).update(`${user}\n${until}\n${stored}`).digest("hex");
 
 async function check(user: string, password: string) {
   const users = await readUsers();
@@ -98,7 +79,7 @@ export async function changePassword(user: string, current: string, next: string
   const problem = await signIn(user, current);
   if (problem) return problem.startsWith("Too many") ? problem : "Your current password is not right.";
   const salt = randomBytes(16).toString("hex");
-  await writeSafely(dataPath("users.json"), JSON.stringify({ ...(await readUsers()), [user]: `${salt}:${(await hash(next, salt)).toString("hex")}` }));
+  await backend().setUser(user, `${salt}:${(await hash(next, salt)).toString("hex")}`);
   await startSession(user);
   return null;
 }

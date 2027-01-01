@@ -2,7 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { appendFile, mkdir, open, readdir, rename, rm, stat, statfs } from "node:fs/promises";
 import sharp from "sharp";
-import { dataPath } from "./store";
+import { dataPath } from "./paths";
 
 const MB = 1024 * 1024;
 export const limits = { photo: 30 * MB, video: 400 * MB, file: 30 * MB };

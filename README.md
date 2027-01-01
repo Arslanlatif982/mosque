@@ -21,11 +21,15 @@ To make a login, or set a new password, run this on the server as root:
 /opt/mosque/node/bin/node /var/www/mosque/current/panel-login.mjs
 ```
 
+To move an installed site from files to PostgreSQL, run `bash /var/www/mosque/current/database-setup.sh` once on the server as root. It makes a `mosque_site` user and database, leaves other databases alone, and the site copies in what was saved in files.
+
 How it works:
 
 - `src/content/schema.ts` defines every field. The site's types, the checks on saving and the panel's forms all come from it. To add a field, add it there and to `src/content/defaults.json`, then use it on the page.
 - `src/content/defaults.json` holds the starting content. Once a section is saved in the panel, the saved one is used.
-- Saved content, uploads, messages and logins are in `/var/www/mosque/data` on the server (`.data` on your computer, or `DATA_DIR`). New versions of the site never touch that folder. **Back it up**, because it is the only copy.
+- With `DATABASE_URL` set, content, earlier versions, messages and logins are in PostgreSQL (`src/lib/backend.ts` makes the tables). Without it they are in files.
+- Uploads are always files, in `/var/www/mosque/data` on the server (`.data` on your computer, or `DATA_DIR`). That folder also holds a copy of the content, which keeps the site up if the database stops. New versions of the site never touch it.
+- **Back up both**: the folder, and the database with `sudo -u postgres pg_dump mosque_site > mosque_site.sql`.
 - The panel needs a server with a disk. On Vercel the site works, but the panel does not.
 
 Fundraising progress, bank details and the appeal video stay hidden until real values are added.

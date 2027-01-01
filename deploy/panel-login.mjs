@@ -3,11 +3,16 @@
 import { randomBytes, scryptSync } from "node:crypto";
 import { chmodSync, mkdirSync, readFileSync, realpathSync, renameSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { createRequire } from "node:module";
 import { createInterface } from "node:readline";
 
 const here = path.dirname(realpathSync(process.argv[1]));
 const inRelease = path.basename(path.dirname(here)) === "releases";
 const data = process.env.DATA_DIR || (inRelease ? path.resolve(here, "../../data") : path.resolve(".data"));
+
+// The website's settings file says whether there is a database. Only root can read it.
+let database = process.env.DATABASE_URL;
+try { database ||= /^DATABASE_URL=(.+)$/m.exec(readFileSync("/etc/mosque.env", "utf8"))?.[1]; } catch {}
 
 // Files must belong to the user that runs the website, not to root.
 if (process.getuid?.() === 0 && inRelease) {
@@ -41,14 +46,29 @@ if (password.length < 12 || password.length > 200) stop("The password needs 12 t
 if ((await ask("The same password again: ", true)) !== password) stop("The two passwords are different. Nothing was changed.");
 rl.close();
 
-const file = path.join(data, "users.json");
-let users = {};
-try { users = JSON.parse(readFileSync(file, "utf8")); } catch (e) { if (e.code !== "ENOENT") throw e; }
 const salt = randomBytes(16).toString("hex");
-const isNew = !Object.hasOwn(users, name);
-users[name] = `${salt}:${scryptSync(password, salt, 32, { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 }).toString("hex")}`;
-mkdirSync(data, { recursive: true, mode: 0o700 });
-writeFileSync(`${file}.tmp`, JSON.stringify(users), { mode: 0o600 });
-chmodSync(`${file}.tmp`, 0o600);
-renameSync(`${file}.tmp`, file);
+const stored = `${salt}:${scryptSync(password, salt, 32, { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 }).toString("hex")}`;
+let isNew;
+if (database) {
+  const { Client } = createRequire(realpathSync(process.argv[1]))("pg");
+  const client = new Client({ connectionString: database, connectionTimeoutMillis: 5000 });
+  try {
+    await client.connect();
+    isNew = (await client.query("select 1 from users where name = $1", [name])).rowCount === 0;
+    await client.query("insert into users values ($1, $2) on conflict (name) do update set password = excluded.password", [name, stored]);
+    await client.end();
+  } catch (e) {
+    stop(`The database did not accept the change: ${e.message}`);
+  }
+} else {
+  const file = path.join(data, "users.json");
+  let users = {};
+  try { users = JSON.parse(readFileSync(file, "utf8")); } catch (e) { if (e.code !== "ENOENT") throw e; }
+  isNew = !Object.hasOwn(users, name);
+  users[name] = stored;
+  mkdirSync(data, { recursive: true, mode: 0o700 });
+  writeFileSync(`${file}.tmp`, JSON.stringify(users), { mode: 0o600 });
+  chmodSync(`${file}.tmp`, 0o600);
+  renameSync(`${file}.tmp`, file);
+}
 console.log(`\nDONE: ${isNew ? "login made" : "password changed"} for "${name}". Open /admin on the website to log in.`);

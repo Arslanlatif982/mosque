@@ -1,15 +1,16 @@
 "use client";
 import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { ArrowDown, ArrowUp, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, ChevronRight, ExternalLink, FileText, ImagePlus, Plus, Trash2, Video as VideoIcon } from "lucide-react";
 import { save } from "@/app/admin/actions";
 import type { Photo, Video } from "@/content/schema";
 import type { Field } from "@/lib/fields";
 import { parseTimetableFile } from "@/lib/timetable-file";
+import { Preview } from "./preview";
 import { addFile, addPhoto, addVideo } from "./upload";
 
 type Item = Record<string, unknown>;
 type Page = { path: string; title: string };
-const Shared = createContext<{ issues: Record<string, string>; clear: (path: string) => void; busy: (by: 1 | -1) => void }>({ issues: {}, clear: () => {}, busy: () => {} });
+const Shared = createContext<{ issues: Record<string, string>; clear: (path: string) => void; show: (path: string) => void; busy: (by: 1 | -1) => void }>({ issues: {}, clear: () => {}, show: () => {}, busy: () => {} });
 
 /** List items get a private id so that moving one keeps its place in the form. The server drops it. */
 let count = 0;
@@ -37,8 +38,8 @@ const swap = <T,>(list: T[], i: number, by: number) => {
   return next;
 };
 
-export function Editor({ section, title, view, fields, initial, version, pages }: {
-  section: string; title: string; view: string; fields: Field[]; initial: Item; version: string; pages: Page[];
+export function Editor({ section, title, about, view, parts, fields, initial, version, pages }: {
+  section: string; title: string; about: string; view: string; parts?: { title: string; keys: string[] }[]; fields: Field[]; initial: Item; version: string; pages: Page[];
 }) {
   const [value, setValue] = useState(() => tagAll(fields, initial));
   const [dirty, setDirty] = useState(false);
@@ -47,6 +48,10 @@ export function Editor({ section, title, view, fields, initial, version, pages }
   const [notice, setNotice] = useState<{ ok: boolean; message: string } | null>(null);
   const [issues, setIssues] = useState<Record<string, string>>({});
   const [refused, setRefused] = useState(0);
+  const [saves, setSaves] = useState(0);
+  const [shown, setShown] = useState(view);
+  const [tab, setTab] = useState(0);
+  const groups = parts ?? [{ title: "", keys: fields.map((f) => f.key) }];
   const known = useRef(version);
   const form = useRef<HTMLFormElement>(null);
   const edits = useRef(0);
@@ -97,10 +102,15 @@ export function Editor({ section, title, view, fields, initial, version, pages }
         setIssues({});
         // Once a new post or page is public, its address stays put when the heading changes.
         setValue((v) => (Array.isArray(v.items) ? { ...v, items: (v.items as Item[]).map((x) => ({ ...x, _new: false })) } : v));
+        setSaves((n) => n + 1);
         setNotice({ ok: true, message: "Saved. The website is updated." });
       } else {
         setIssues(result.issues ?? {});
-        if (result.issues) setRefused((n) => n + 1);
+        if (result.issues) {
+          const first = Object.keys(result.issues)[0]!.split(".")[0]!;
+          setTab((now) => (groups[now]!.keys.some((k) => Object.keys(result.issues!).some((i) => i.split(".")[0] === k)) ? now : Math.max(0, groups.findIndex((g) => g.keys.includes(first)))));
+          setRefused((n) => n + 1);
+        }
         setNotice({ ok: false, message: result.message });
       }
     } catch {
@@ -109,18 +119,41 @@ export function Editor({ section, title, view, fields, initial, version, pages }
     setSaving(false);
   }
 
+  const marked = (keys: string[]) => Object.keys(issues).some((i) => keys.includes(i.split(".")[0]!));
   return (
-    <Shared value={{ issues, clear, busy: (by) => setUploads((n) => n + by) }}>
-      <form ref={form} noValidate onSubmit={(e) => { e.preventDefault(); void submit(); }}>
-        <h1>{title}</h1>
-        <datalist id="site-pages">{pages.map((p) => <option key={p.path} value={p.path}>{p.title}</option>)}</datalist>
-        <Fields fields={fields} value={value} path="" change={change} />
-        <div className="save-bar">
-          <button className="button primary" disabled={saving || uploads > 0 || !dirty}>{saving ? "Saving…" : uploads ? "Waiting for the upload…" : "Save changes"}</button>
-          <a href={view} target="_blank">View this page</a>
-          <p role="status" className={notice && !notice.ok ? "error" : undefined}>{notice?.message ?? (dirty ? "You have changes that are not saved." : "")}</p>
-        </div>
-      </form>
+    <Shared value={{ issues, clear, show: setShown, busy: (by) => setUploads((n) => n + by) }}>
+      <div className="editor">
+        <form ref={form} noValidate onSubmit={(e) => { e.preventDefault(); void submit(); }}>
+          <header className="page-title">
+            <div>
+              <h1>{title}</h1>
+              <p>{about}</p>
+            </div>
+            <a className="button outline small" href={shown} target="_blank">Open page<ExternalLink size={16} aria-hidden /></a>
+          </header>
+          <datalist id="site-pages">{pages.map((p) => <option key={p.path} value={p.path}>{p.title}</option>)}</datalist>
+          {groups.length > 1 && (
+            <div className="tabs" role="group" aria-label="Parts of this page">
+              {groups.map((g, i) => (
+                <button type="button" key={g.title} aria-pressed={i === tab} className={marked(g.keys) ? "marked" : undefined} onClick={() => setTab(i)}>{g.title}</button>
+              ))}
+            </div>
+          )}
+          {groups.map((g, i) => (
+            <div key={i} className="sheet fields" hidden={i !== tab}>
+              <Fields fields={fields.filter((f) => g.keys.includes(f.key))} value={value} path="" change={change} />
+            </div>
+          ))}
+          <div className="save-bar">
+            <p role="status" className={notice ? (notice.ok ? "saved" : "error") : undefined}>
+              {notice?.ok && <Check size={18} aria-hidden />}
+              {notice?.message ?? (dirty ? "You have changes that are not saved." : "Everything is saved.")}
+            </p>
+            <button className="button gold" disabled={saving || uploads > 0 || !dirty}>{saving ? "Saving…" : uploads ? "Waiting for the upload…" : "Save changes"}</button>
+          </div>
+        </form>
+        <Preview path={shown} saves={saves} dirty={dirty} />
+      </div>
     </Shared>
   );
 }
@@ -166,7 +199,7 @@ function FieldInput({ field: f, value, path, change }: { field: Field; value: un
   const set = (e: { target: { value: string } }) => change(e.target.value);
 
   if (f.kind === "toggle")
-    return <label className="check"><input type="checkbox" checked={Boolean(value)} onChange={(e) => change(e.target.checked)} />{f.label}</label>;
+    return <label className="switch"><input type="checkbox" role="switch" checked={Boolean(value)} onChange={(e) => change(e.target.checked)} />{f.label}</label>;
 
   if (f.kind === "group" || ["list", "photos", "videos", "photo", "video", "file", "timetable"].includes(f.kind))
     return (
@@ -183,7 +216,7 @@ function FieldInput({ field: f, value, path, change }: { field: Field; value: un
         {f.kind === "timetable" && <Timetable rows={value as string[][]} change={change} />}
         {f.kind === "file" && (
           <div className="row">
-            <a href={value as string} target="_blank">Open the current file</a>
+            <a className="current-file" href={value as string} target="_blank"><FileText size={20} aria-hidden />Open the current file</a>
             <Upload label="Choose another PDF" accept="application/pdf" add={async (file, step) => change(await addFile(file, step))} />
           </div>
         )}
@@ -253,15 +286,24 @@ function Formatted({ common, value, change }: { common: { id: string }; value: s
 function ItemTools({ name, first, last, move, remove }: { name: string; first: boolean; last: boolean; move: (by: 1 | -1) => void; remove: () => void }) {
   return (
     <span className="item-tools">
-      <button type="button" disabled={first} onClick={() => move(-1)} aria-label={`Move ${name} up`}><ArrowUp size={18} aria-hidden /></button>
-      <button type="button" disabled={last} onClick={() => move(1)} aria-label={`Move ${name} down`}><ArrowDown size={18} aria-hidden /></button>
-      <button type="button" onClick={remove} aria-label={`Remove ${name}`}><X size={18} aria-hidden /></button>
+      <button type="button" disabled={first} onClick={() => move(-1)} aria-label={`Move ${name} up`}><ArrowUp size={17} aria-hidden /></button>
+      <button type="button" disabled={last} onClick={() => move(1)} aria-label={`Move ${name} down`}><ArrowDown size={17} aria-hidden /></button>
+      <button type="button" onClick={remove} aria-label={`Remove ${name}`}><Trash2 size={17} aria-hidden /></button>
     </span>
   );
 }
 
+/** A small picture and a second line, so that items are easy to tell apart. */
+const picture = (x: Item) => {
+  const photo = (x.photo ?? (x.photos as Item[] | undefined)?.[0]) as Photo | null | undefined;
+  const video = (x.video ?? (x.videos as Item[] | undefined)?.[0]) as Video | null | undefined;
+  return photo?.src ?? video?.poster ?? null;
+};
+const detail = (x: Item) => String(x.role || x.summary || x.description || (x.children as Item[] | undefined)?.map((c) => c.title).join(", ") || x.link || x.intro || "").slice(0, 120);
+
 function List({ field: f, items, path, change }: { field: Field; items: (Item & { _id: number })[]; path: string; change: (next: unknown) => void }) {
-  const { issues, clear } = useContext(Shared);
+  const { issues, clear, show } = useContext(Shared);
+  const prefix = f.fields!.find((x) => x.kind === "slug")?.prefix;
   const [open, setOpen] = useState<number[]>([]);
   const bad = items.filter((_, i) => Object.keys(issues).some((k) => k.startsWith(`${path}.${i}.`))).map((x) => x._id).join();
   useEffect(() => {
@@ -274,7 +316,7 @@ function List({ field: f, items, path, change }: { field: Field; items: (Item & 
     update((v) => (f.addFirst ? [item, ...v] : [...v, item]));
     setOpen((o) => [...o, item._id]);
   };
-  const button = <button type="button" className="button outline small" onClick={add}>Add a {f.noun}</button>;
+  const button = <button type="button" className="button outline small" onClick={add}><Plus size={17} aria-hidden />Add a {f.noun}</button>;
   return (
     <>
       {f.addFirst && button}
@@ -287,7 +329,14 @@ function List({ field: f, items, path, change }: { field: Field; items: (Item & 
             return (
               <li key={item._id}>
                 <div className="item-head">
-                  <button type="button" className="item-name" aria-expanded={shown} onClick={() => setOpen((o) => (o.includes(item._id) ? o.filter((x) => x !== item._id) : [...o, item._id]))}>{name}</button>
+                  <button type="button" className="item-name" aria-expanded={shown} onClick={() => {
+                    setOpen((o) => (o.includes(item._id) ? o.filter((x) => x !== item._id) : [...o, item._id]));
+                    if (prefix && !shown && !item._new) show(String(item.link || prefix + String(item.slug)));
+                  }}>
+                    <ChevronRight size={18} aria-hidden />
+                    {picture(item) && <img src={picture(item)!} alt="" loading="lazy" />}
+                    <span>{name}{detail(item) && <small>{detail(item)}</small>}</span>
+                  </button>
                   <ItemTools name={name} first={i === 0} last={i === items.length - 1} move={(by) => { clear(path); update((v) => swap(v, i, by)); }} remove={() => { clear(path); update((v) => v.filter((x) => x._id !== item._id)); }} />
                 </div>
                 {shown && <div className="fields"><Fields fields={f.fields!} value={item} path={here} change={(next) => update((v) => v.map((x) => (x._id === item._id ? ((next as (y: Item) => Item)(x) as typeof x) : x)))} /></div>}
@@ -329,6 +378,7 @@ function Files({ kind, items, path, change, single = false }: { kind: "photos" |
         </ul>
       )}
       <Upload
+        icon={isPhoto ? <ImagePlus size={22} aria-hidden /> : <VideoIcon size={22} aria-hidden />}
         label={single ? (items.length ? `Choose another ${noun}` : `Add a ${noun}`) : `Add ${kind}`}
         accept={isPhoto ? "image/jpeg,image/png,image/webp,image/gif" : "video/mp4,video/webm"}
         multiple={!single}
@@ -359,16 +409,16 @@ function Timetable({ rows, change }: { rows: string[][]; change: (next: unknown)
   );
 }
 
-function Upload({ label, accept, multiple, add }: { label: ReactNode; accept: string; multiple?: boolean; add: (file: File, step: (s: string) => void) => Promise<void> }) {
+function Upload({ label, icon, accept, multiple, add }: { label: ReactNode; icon?: ReactNode; accept: string; multiple?: boolean; add: (file: File, step: (s: string) => void) => Promise<void> }) {
   const { busy } = useContext(Shared);
   const [step, setStep] = useState("");
+  const [over, setOver] = useState(false);
   const [problems, setProblems] = useState<string[]>([]);
-  async function choose(input: HTMLInputElement) {
-    const files = [...(input.files ?? [])];
-    input.value = "";
+  async function take(files: File[]) {
+    if (!files.length || step) return;
     setProblems([]);
     busy(1);
-    for (const file of files) {
+    for (const file of multiple ? files : files.slice(0, 1)) {
       try {
         await add(file, setStep);
       } catch (e) {
@@ -378,13 +428,21 @@ function Upload({ label, accept, multiple, add }: { label: ReactNode; accept: st
     setStep("");
     busy(-1);
   }
+  const percent = /(\d+)%$/.exec(step)?.[1];
   return (
-    <div className="upload">
-      <label className={`button outline small${step ? " off" : ""}`}>
-        {label}
-        <input type="file" accept={accept} multiple={multiple} disabled={Boolean(step)} onChange={(e) => void choose(e.target)} />
+    <div className={icon ? "upload drop" : "upload"}>
+      <label
+        className={`${icon ? "drop-area" : "button outline small"}${step ? " off" : ""}${over ? " over" : ""}`}
+        onDragOver={(e) => { e.preventDefault(); setOver(true); }}
+        onDragLeave={() => setOver(false)}
+        onDrop={(e) => { e.preventDefault(); setOver(false); void take([...e.dataTransfer.files]); }}
+      >
+        {icon}
+        <span><strong>{label}</strong>{icon && <small>{multiple ? "Choose files, or drop them here" : "Choose a file, or drop it here"}</small>}</span>
+        <input type="file" accept={accept} multiple={multiple} disabled={Boolean(step)} onChange={(e) => { const files = [...(e.target.files ?? [])]; e.target.value = ""; void take(files); }} />
       </label>
       <span role="status">{step}</span>
+      {percent && <progress value={Number(percent)} max={100} aria-label="Upload" />}
       {problems.map((p) => <span role="alert" className="error" key={p}>{p}</span>)}
     </div>
   );

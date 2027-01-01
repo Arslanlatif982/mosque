@@ -1,32 +1,10 @@
 import "server-only";
-import { randomUUID } from "node:crypto";
-import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { cache } from "react";
 import defaults from "@/content/defaults.json";
 import { brokenLinks, sectionInfo, sections, type Content, type SectionKey } from "@/content/schema";
+import { backend, files, usesDatabase, type Saved } from "./backend";
+import { canStore, dataPath, writeSafely } from "./paths";
 
-/**
- * Where edits, uploads, logins and messages are kept. On the server this is /var/www/mosque/data,
- * beside the installed versions, so publishing new code never touches it.
- */
-export function dataDir() {
-  if (process.env.DATA_DIR) return path.resolve(process.env.DATA_DIR);
-  const here = process.cwd();
-  return path.basename(path.dirname(here)) === "releases" ? path.resolve(here, "../../data") : path.join(here, ".data");
-}
-/** Vercel has no lasting disk, so the panel and saved messages only work on a server. */
-export const canStore = () => Boolean(process.env.DATA_DIR) || !process.env.VERCEL;
-export const dataPath = (...parts: string[]) => path.join(/* turbopackIgnore: true */ dataDir(), ...parts);
-
-export async function writeSafely(file: string, data: string) {
-  await mkdir(path.dirname(file), { recursive: true, mode: 0o700 });
-  const temp = `${file}.${randomUUID()}.tmp`;
-  await writeFile(temp, data, { mode: 0o600 });
-  await rename(temp, file);
-}
-
-type Saved = Partial<Record<SectionKey, unknown>>;
 const keys = Object.keys(sections) as SectionKey[];
 
 /** Adds fields that a newer version of the site introduced. Lists are left as saved. */
@@ -48,29 +26,23 @@ export function combine(saved: Saved): Content {
   ) as Content;
 }
 
-async function readSaved(): Promise<Saved> {
-  try {
-    return JSON.parse(await readFile(dataPath("content.json"), "utf8"));
-  } catch (e) {
-    if ((e as NodeJS.ErrnoException).code === "ENOENT") return {};
-    throw e;
-  }
-}
+/** Pages use content that is at most a few seconds old. Saving in the panel refreshes it at once. */
+const FRESH = 3000;
+const shared = globalThis as { imcContent?: { at: number; content: Content } };
 
-let last: { stamp: string; content: Content } | null = null;
-/** The current content. The file is read again only after it changes. */
 export const getContent = cache(async (): Promise<Content> => {
-  const info = canStore() ? await stat(dataPath("content.json")).catch(() => null) : null;
-  const stamp = info ? `${info.mtimeMs}-${info.ino}-${info.size}` : "none";
-  if (last?.stamp === stamp) return last.content;
+  const last = shared.imcContent;
+  if (last && Date.now() - last.at < FRESH) return last.content;
+  let content: Content;
   try {
-    const content = combine(info ? await readSaved() : {});
-    last = { stamp, content };
-    return content;
+    content = combine(canStore() ? await backend().sections() : {});
   } catch (e) {
     console.error("Saved content could not be read:", e);
-    return last?.content ?? combine({});
+    // The copy on disk keeps the website up when the database is not reachable.
+    content = last?.content ?? combine(await files.sections().catch(() => ({})));
   }
+  shared.imcContent = { at: Date.now(), content };
+  return content;
 });
 
 export const versionOf = (value: unknown) => {
@@ -91,7 +63,7 @@ export function saveSection(key: SectionKey, value: unknown, version: string, us
 }
 
 async function save(key: SectionKey, value: unknown, version: string, user: string): Promise<SaveResult> {
-  const saved = await readSaved();
+  const saved = await backend().sections();
   const current = combine(saved);
   if (versionOf(current[key]) !== version)
     return { ok: false, message: "Someone else changed this while you were editing. Copy anything you need, then reload the page." };
@@ -110,25 +82,9 @@ async function save(key: SectionKey, value: unknown, version: string, user: stri
         ? `Nothing is saved yet. There is no page at ${broken.path}.`
         : `Nothing is saved yet. “${sectionInfo[broken.section].title}” still links to ${broken.path}. Change that link first.`,
     };
-  const at = new Date().toISOString();
-  await writeSafely(dataPath("history", `${at.replace(/[:.]/g, "-")}-${key}.json`), JSON.stringify({ key, at, user, value: current[key] }));
-  await writeSafely(dataPath("content.json"), JSON.stringify({ ...saved, [key]: result.data }, null, 1));
-  const old = (await readdir(dataPath("history"))).filter((f) => f.endsWith(".json")).sort().slice(0, -200);
-  await Promise.all(old.map((f) => rm(dataPath("history", f), { force: true })));
+  await backend().saveSection(key, result.data, current[key], user);
+  const all = { ...saved, [key]: result.data };
+  if (usesDatabase()) await writeSafely(dataPath("content.json"), JSON.stringify(all, null, 1)).catch((e) => console.error("The copy on disk was not updated:", e));
+  shared.imcContent = { at: Date.now(), content: combine(all) };
   return { ok: true, value: result.data, version: versionOf(result.data) };
-}
-
-export type Earlier = { id: string; key: SectionKey; at: string; user: string; value: unknown };
-const historyName = /^[0-9TZ-]+-[a-z]+\.json$/;
-export async function earlierVersion(id: string): Promise<Earlier | null> {
-  if (!historyName.test(id)) return null;
-  try {
-    return { id, ...JSON.parse(await readFile(dataPath("history", id), "utf8")) };
-  } catch {
-    return null;
-  }
-}
-export async function earlierVersions() {
-  const names = (await readdir(dataPath("history")).catch(() => [] as string[])).filter((n) => historyName.test(n)).sort().reverse().slice(0, 60);
-  return (await Promise.all(names.map(earlierVersion))).filter((v) => v !== null);
 }

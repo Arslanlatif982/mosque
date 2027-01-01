@@ -1,6 +1,7 @@
 import "server-only";
-import { keepMessage } from "./messages";
-import { canStore, getContent } from "./store";
+import { backend } from "./backend";
+import { canStore } from "./paths";
+import { getContent } from "./store";
 
 type Enquiry = {
   table: "contact_submissions" | "volunteer_submissions";
@@ -24,7 +25,7 @@ async function post(url: string, headers: Record<string, string>, body: unknown)
 export async function deliver({ table, row, subject, text, replyTo }: Enquiry) {
   const env = process.env;
   const jobs: Promise<void>[] = [];
-  if (canStore()) jobs.push(keepMessage({ subject, text, replyTo }));
+  if (canStore()) jobs.push(backend().addMessage({ subject, text, replyTo }));
   if (env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY) {
     const key = env.SUPABASE_SERVICE_ROLE_KEY;
     jobs.push(

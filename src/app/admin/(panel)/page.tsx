@@ -1,40 +1,100 @@
+import Image from "next/image";
+import { ArrowRight, CircleCheck, HandHeart, House, Images, Newspaper } from "lucide-react";
+import { when, senderOf, subjectOf } from "@/components/admin/page-title";
+import { isSection, sectionInfo } from "@/content/schema";
 import { requireUser } from "@/lib/auth";
+import { backend } from "@/lib/backend";
 import { donationsOpen } from "@/lib/config";
-import { listMessages } from "@/lib/messages";
 import { getContent } from "@/lib/store";
 
+const actions = [
+  { href: "/admin/edit/news", title: "Write a news post", text: "Share an update with photos and videos", Icon: Newspaper },
+  { href: "/admin/edit/appeal", title: "Update the appeal", text: "Money raised, bank details and pictures", Icon: HandHeart },
+  { href: "/admin/edit/home", title: "Change the home page", text: "Headings, welcome text and photos", Icon: House },
+  { href: "/admin/edit/media", title: "Add to the gallery", text: "Photos and videos on the Media page", Icon: Images },
+];
+
 export default async function Page() {
-  await requireUser();
-  const [{ total }, { appeal }] = await Promise.all([listMessages(), getContent()]);
-  const { bank, future } = appeal;
-  const missing = [
-    !appeal.video && { text: "Add the appeal video", href: "/admin/edit/appeal" },
-    (future.raised === null || !future.target) && { text: "Add the amount raised and the target, to show the progress bar", href: "/admin/edit/appeal" },
-    !(bank.bank && bank.accountName && bank.accountNumber && bank.sortCode) && { text: "Add the bank transfer details", href: "/admin/edit/appeal" },
-  ].filter((x) => x !== false);
+  const user = await requireUser();
+  const [{ messages }, history, { appeal }] = await Promise.all([backend().messages(3), backend().history(5), getContent()]);
+  const { bank, future, designs } = appeal;
+  const pounds = (n: number) => `£${n.toLocaleString("en-GB")}`;
+  const known = future.raised !== null && future.target;
+  const steps = [
+    { done: donationsOpen(), text: "Card payments", help: "Needs the Stripe key on the server" },
+    { done: Boolean(bank.bank && bank.accountName && bank.accountNumber && bank.sortCode), text: "Bank transfer details", href: "/admin/edit/appeal" },
+    { done: Boolean(known), text: "Money raised and target", href: "/admin/edit/appeal" },
+    { done: Boolean(appeal.video), text: "Appeal video", href: "/admin/edit/appeal" },
+  ];
+  const windows = [designs[4], designs[0], designs[3]].filter((p) => p != null);
   return (
-    <>
-      <h1>What would you like to change?</h1>
-      <ul className="tasks">
-        <li><a href="/admin/edit/news">Write a news post</a><p>Share an update with text, photos and videos.</p></li>
-        <li><a href="/admin/edit/appeal">Update the appeal</a><p>Amounts, progress, bank details and design pictures.</p></li>
-        <li><a href="/admin/messages">Read messages</a><p>{total === 0 ? "No messages from the website yet." : total === 1 ? "1 message from the website." : `${total} messages from the website.`}</p></li>
-        <li><a href="/admin/edit/home">Change the home page</a><p>Headings, welcome text and photos.</p></li>
+    <div className="start">
+      <section className="welcome">
+        <div>
+          <h1>Assalamu alaikum, {user.replace(/^./, (c) => c.toUpperCase())}</h1>
+          {known ? (
+            <div className="progress">
+              <p><strong>{pounds(future.raised!)}</strong> raised of {pounds(future.target!)} for the new building</p>
+              <progress value={Math.min(future.raised!, future.target!)} max={future.target!} aria-label="New building appeal" />
+            </div>
+          ) : (
+            <p>Everything on the website can be changed from here. Add the amount raised to show donors how far the appeal has come.</p>
+          )}
+          <a className="button gold" href="/admin/edit/appeal">{known ? "Update the amount" : "Add the amount raised"}</a>
+        </div>
+        <div className="arcade" aria-hidden>
+          {windows.map((p) => <div className="arch" key={p.src}><Image src={p.src} alt="" fill sizes="200px" /></div>)}
+        </div>
+      </section>
+
+      <ul className="actions">
+        {actions.map(({ href, title, text, Icon }) => (
+          <li key={href}><Icon size={24} aria-hidden /><a href={href}>{title}</a><p>{text}</p></li>
+        ))}
       </ul>
-      {(missing.length > 0 || !donationsOpen()) && (
-        <section>
-          <h2>Still to add for donations</h2>
-          <ul className="todo">
-            {!donationsOpen() && <li>Card payments are off until the Stripe key is set on the server.</li>}
-            {missing.map((m) => <li key={m.text}><a href={m.href}>{m.text}</a></li>)}
+
+      <div className="columns">
+        <section className="sheet">
+          <h2>Ready for donations</h2>
+          <ul className="steps-list">
+            {steps.map((s) => (
+              <li key={s.text} className={s.done ? "done" : undefined}>
+                <CircleCheck size={20} aria-hidden />
+                <span>{!s.done && s.href ? <a href={s.href}>{s.text}</a> : s.text}{!s.done && s.help && <small>{s.help}</small>}</span>
+                <b>{s.done ? "Done" : "To add"}</b>
+              </li>
+            ))}
           </ul>
         </section>
-      )}
-      <section>
-        <h2>Good to know</h2>
-        <p>Changes appear on the website as soon as you save. If something goes wrong, open <a href="/admin/history">Earlier versions</a> and put the old one back.</p>
-        <p>Prayer times follow the timetable on imcgreenock.co.uk. To use your own, add a yearly file under <a href="/admin/edit/prayer">Prayer times</a>.</p>
-      </section>
-    </>
+        <section className="sheet">
+          <h2>Latest messages</h2>
+          {messages.length === 0 ? (
+            <p className="quiet">Messages from the contact and volunteer forms appear here.</p>
+          ) : (
+            <>
+              <ul className="rows">
+                {messages.map((m) => (
+                  <li key={m.id}><span className="initial" aria-hidden>{senderOf(m.text)[0]!.toUpperCase()}</span><span>{senderOf(m.text)}<small>{subjectOf(m.subject)}, {when(m.at)}</small></span></li>
+                ))}
+              </ul>
+              <a className="more" href="/admin/messages">Read all messages<ArrowRight size={16} aria-hidden /></a>
+            </>
+          )}
+        </section>
+        <section className="sheet">
+          <h2>Recent changes</h2>
+          {history.length === 0 ? (
+            <p className="quiet">Each save is listed here, and you can undo it.</p>
+          ) : (
+            <>
+              <ul className="rows">
+                {history.map((h) => <li key={h.id}><span>{isSection(h.key) ? sectionInfo[h.key].title : h.key}<small>{h.user}, {when(h.at)}</small></span></li>)}
+              </ul>
+              <a className="more" href="/admin/history">Undo a change<ArrowRight size={16} aria-hidden /></a>
+            </>
+          )}
+        </section>
+      </div>
+    </div>
   );
 }
