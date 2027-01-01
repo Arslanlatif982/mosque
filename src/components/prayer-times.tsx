@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { site, type PrayerDay } from "@/content/site";
-import { clock, londonNow, nextPrayer } from "@/lib/prayer";
+import { clock, londonNow, nextPrayer, prayers, type PrayerDay } from "@/lib/prayer";
 
 function useLondonNow() {
   const [now, setNow] = useState<ReturnType<typeof londonNow> | null>(null);
@@ -53,16 +52,16 @@ export function MonthTable({ days }: { days: PrayerDay[] }) {
       <div className="table-scroll" tabIndex={0} role="region" aria-label={`Timetable for ${name(month)}`}>
         <table>
           <caption>Smaller times are iqamah.</caption>
-          <thead><tr><th scope="col">Date</th><th scope="col">Hijri</th>{site.prayers.map((p) => <th scope="col" key={p}>{p}</th>)}<th scope="col">Midnight</th></tr></thead>
+          <thead><tr><th scope="col">Date</th><th scope="col">Hijri</th>{prayers.map((p) => <th scope="col" key={p}>{p}</th>)}<th scope="col">Midnight</th></tr></thead>
           <tbody>
             {days.filter((d) => d.date.startsWith(month)).map((d) => (
               <tr key={d.date} aria-current={d.date === now?.date ? "date" : undefined}>
                 <th scope="row">{Number(d.date.slice(8))}</th><td>{d.hijri}</td>
-                {site.prayers.map((p) => {
+                {prayers.map((p) => {
                   const t = d.times.find((x) => x.name === p);
                   return <td key={p}>{t && clock(t.begins)}{t?.iqamah && <small>{clock(t.iqamah)}</small>}</td>;
                 })}
-                <td>{clock(d.midnight)}</td>
+                <td>{d.midnight && clock(d.midnight)}</td>
               </tr>
             ))}
           </tbody>

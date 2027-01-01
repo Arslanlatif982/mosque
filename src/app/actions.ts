@@ -1,17 +1,17 @@
 "use server";
 import { redirect } from "next/navigation";
 import Stripe from "stripe";
-import { appeal, site } from "@/content/site";
 import { siteUrl } from "@/lib/config";
 import { deliver } from "@/lib/enquiries";
+import { getContent } from "@/lib/store";
 import { contactSchema, donationSchema, volunteerSchema } from "@/lib/schemas";
 
 export type FormState = { ok: boolean; message: string } | null;
 
-const undelivered = (what: string) => ({
-  ok: false,
-  message: `Your ${what} could not be sent. Please phone ${site.phone} or email ${site.email}.`,
-});
+async function undelivered(what: string): Promise<FormState> {
+  const { phone, email } = (await getContent()).general;
+  return { ok: false, message: `Your ${what} could not be sent. Please phone ${phone} or email ${email}.` };
+}
 
 export async function sendContact(_: FormState, form: FormData): Promise<FormState> {
   const parsed = contactSchema.safeParse(Object.fromEntries(form));
@@ -31,15 +31,16 @@ export async function sendContact(_: FormState, form: FormData): Promise<FormSta
 }
 
 export async function sendVolunteer(_: FormState, form: FormData): Promise<FormState> {
-  const parsed = volunteerSchema.safeParse({
+  const { volunteer } = await getContent();
+  const parsed = volunteerSchema(volunteer.areas, volunteer.consents.length).safeParse({
     ...Object.fromEntries(form),
     areas: form.getAll("areas"),
-    consents: site.consents.map((_, i) => form.get(`consent${i}`) === "on"),
+    consents: volunteer.consents.map((_, i) => form.get(`consent${i}`) === "on"),
   });
   if (!parsed.success)
     return {
       ok: false,
-      message: "Please complete your details, choose at least one area and confirm all three consent boxes.",
+      message: "Please complete your details, choose at least one area and tick every box under Terms of service.",
     };
   const { trap, ...d } = parsed.data;
   const thanks = { ok: true, message: "Thank you. Your volunteer application has been received." };
@@ -76,7 +77,8 @@ export async function startDonation(_: FormState, form: FormData): Promise<FormS
       message: "Please enter an amount of £1 or more, your name and a valid email address.",
     };
   const d = parsed.data;
-  const cause = appeal.causes.find((c) => c.id === d.cause)!;
+  const { appeal, general } = await getContent();
+  const cause = appeal[d.cause];
   const metadata = {
     cause: cause.title,
     donor_name: d.name,
@@ -95,7 +97,7 @@ export async function startDonation(_: FormState, form: FormData): Promise<FormS
           price_data: {
             currency: "gbp",
             unit_amount: Math.round(d.amount * 100),
-            product_data: { name: `${cause.title}, ${site.name}` },
+            product_data: { name: `${cause.title}, ${general.name}` },
             ...(monthly ? { recurring: { interval: "month" as const } } : {}),
           },
         },
@@ -112,6 +114,6 @@ export async function startDonation(_: FormState, form: FormData): Promise<FormS
     console.error("Stripe checkout failed:", error);
   }
   if (!url)
-    return { ok: false, message: `The payment page could not be opened. No payment has been taken. Please try again or phone ${site.phone}.` };
+    return { ok: false, message: `The payment page could not be opened. No payment has been taken. Please try again or phone ${general.phone}.` };
   redirect(url);
 }

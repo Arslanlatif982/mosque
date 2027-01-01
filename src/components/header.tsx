@@ -4,23 +4,23 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { nav, site } from "@/content/site";
-import logo from "@/app/icon.png";
+import type { Content, Photo } from "@/content/schema";
+import icon from "@/app/icon.png";
 
-export function Header() {
+export function Header({ name, logo, items }: { name: string; logo: Photo | null; items: Content["menu"]["items"] }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
-  const services = useRef<HTMLDetailsElement>(null);
+  const menus = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setOpen(false);
-    services.current?.removeAttribute("open");
+    menus.current?.querySelector("details[open]")?.removeAttribute("open");
   }, [path]);
 
   useEffect(() => {
     const close = (e: Event) => {
-      const menu = services.current;
-      if (!menu?.open) return;
+      const menu = menus.current?.querySelector("details[open]");
+      if (!menu) return;
       if (e instanceof KeyboardEvent) {
         if (e.key !== "Escape") return;
         menu.querySelector("summary")?.focus();
@@ -41,23 +41,23 @@ export function Header() {
     <header className="header">
       <a href="#main" className="skip">Skip to content</a>
       <div className="wrap header-row">
-        <Link href="/" className="brand" aria-label={`${site.name}, home`}>
-          <Image src={logo} alt="" width={48} height={48} priority />
+        <Link href="/" className="brand" aria-label={`${name}, home`}>
+          <Image src={logo?.src ?? icon} alt="" width={48} height={48} priority />
           <span>Inverclyde<br />Muslim Centre</span>
         </Link>
-        <nav className="nav" aria-label="Main">
-          {nav.map((item) =>
-            item.children ? (
-              <details key={item.path} ref={services}>
+        <nav ref={menus} className="nav" aria-label="Main">
+          {items.map((item, i) =>
+            item.children.length ? (
+              <details key={i} name="menu">
                 <summary>{item.title}<ChevronDown size={16} aria-hidden /></summary>
                 <ul>
-                  {item.children.map((c) => (
-                    <li key={c.path}><Link href={c.path} aria-current={current(c.path)}>{c.title}</Link></li>
+                  {item.children.map((c, n) => (
+                    <li key={n}><Link href={c.link} aria-current={current(c.link)}>{c.title}</Link></li>
                   ))}
                 </ul>
               </details>
             ) : (
-              <Link key={item.path} href={item.path} aria-current={current(item.path)}>{item.title}</Link>
+              <Link key={i} href={item.link} aria-current={current(item.link)}>{item.title}</Link>
             ),
           )}
         </nav>
@@ -74,8 +74,8 @@ export function Header() {
         </button>
       </div>
       <nav id="mobile-nav" className="mobile-nav" aria-label="Main" hidden={!open}>
-        {nav.flatMap((item) => item.children ?? [item]).map((item) => (
-          <Link key={item.path} href={item.path} aria-current={current(item.path)}>{item.title}</Link>
+        {items.flatMap((item) => (item.children.length ? item.children : [item])).map((item, i) => (
+          <Link key={i} href={item.link} aria-current={current(item.link)}>{item.title}</Link>
         ))}
       </nav>
     </header>

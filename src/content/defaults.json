@@ -1,0 +1,1331 @@
+{
+  "general": {
+    "name": "Inverclyde Muslim Centre",
+    "description": "A welcoming mosque and community hub in Greenock, Scotland. A place for prayer, Islamic learning, and community unity.",
+    "address": "9 Laird Street, Greenock, PA15 1LB",
+    "phone": "01475 725744",
+    "email": "info@imcgreenock.com",
+    "map": "https://maps.app.goo.gl/XofDFCRVXsSipBxS8?g_st=iw",
+    "whatsapp": "https://chat.whatsapp.com/CeuTcJRz2DQ2LY5DWlGWYD",
+    "facebook": "",
+    "logo": null
+  },
+  "menu": {
+    "items": [
+      {
+        "title": "Mosque",
+        "link": "/mosque",
+        "children": []
+      },
+      {
+        "title": "Services",
+        "link": "/services",
+        "children": [
+          {
+            "title": "All services",
+            "link": "/services"
+          },
+          {
+            "title": "IMC Volunteering",
+            "link": "/official-imc-volunteering"
+          },
+          {
+            "title": "Children’s Classes",
+            "link": "/children-classes"
+          },
+          {
+            "title": "Sport Activities",
+            "link": "/sport-activities"
+          }
+        ]
+      },
+      {
+        "title": "Prayer Times",
+        "link": "/prayer-times",
+        "children": []
+      },
+      {
+        "title": "Burial Area",
+        "link": "/muslim-burial-area",
+        "children": []
+      },
+      {
+        "title": "Media",
+        "link": "/media",
+        "children": []
+      },
+      {
+        "title": "About Us",
+        "link": "/about-us",
+        "children": []
+      },
+      {
+        "title": "Contact",
+        "link": "/contact",
+        "children": []
+      }
+    ],
+    "footerHeading": "Where Muslims find faith, community, and belonging",
+    "centreLinks": [
+      {
+        "title": "Our mosque",
+        "link": "/mosque"
+      },
+      {
+        "title": "Our services",
+        "link": "/services"
+      },
+      {
+        "title": "Prayer times",
+        "link": "/prayer-times"
+      },
+      {
+        "title": "Muslim burial area",
+        "link": "/muslim-burial-area"
+      },
+      {
+        "title": "About us",
+        "link": "/about-us"
+      }
+    ],
+    "involvedLinks": [
+      {
+        "title": "Donate",
+        "link": "/donate"
+      },
+      {
+        "title": "Volunteer",
+        "link": "/official-imc-volunteering"
+      }
+    ]
+  },
+  "home": {
+    "arches": [
+      {
+        "src": "/media/new-building/05.webp",
+        "width": 471,
+        "height": 833,
+        "alt": "3D design for the new building: entrance wall with an archway picture and shelves"
+      },
+      {
+        "src": "/media/new-building/01.webp",
+        "width": 471,
+        "height": 893,
+        "alt": "3D design for the new building: mihrab with patterned tile columns"
+      },
+      {
+        "src": "/media/new-building/04.webp",
+        "width": 471,
+        "height": 833,
+        "alt": "3D design for the new building: prayer hall with a tall window"
+      }
+    ],
+    "visit": "Five daily prayers and Friday Jumu’ah at",
+    "buildingTitle": "The building your gift will help create",
+    "welcomeTitle": "Where faith flourishes and hearts find home",
+    "welcomeText": "IMC is a place of worship for Muslims and a hub for the local community. The Centre serves as a welcoming space that brings people together through faith, learning, and service.\n\nThe centre is run entirely by volunteers, and its doors are open to all.",
+    "welcomePhoto": {
+      "src": "/media/about-us/02.webp",
+      "width": 1024,
+      "height": 768,
+      "alt": "Inverclyde Muslim Centre and its community, photo 2 of 4"
+    },
+    "servicesTitle": "What your centre does",
+    "picturesTitle": "Our community in pictures",
+    "pictures": [
+      {
+        "src": "/media/islamic-festival/01.webp",
+        "width": 1200,
+        "height": 1000,
+        "alt": "Islamic festival at the centre, photo 1 of 7"
+      },
+      {
+        "src": "/media/islamic-festival/02.webp",
+        "width": 1200,
+        "height": 1000,
+        "alt": "Islamic festival at the centre, photo 2 of 7"
+      },
+      {
+        "src": "/media/islamic-festival/03.webp",
+        "width": 1200,
+        "height": 1000,
+        "alt": "Islamic festival at the centre, photo 3 of 7"
+      },
+      {
+        "src": "/media/islamic-festival/04.webp",
+        "width": 1200,
+        "height": 1000,
+        "alt": "Islamic festival at the centre, photo 4 of 7"
+      },
+      {
+        "src": "/media/islamic-festival/05.webp",
+        "width": 1200,
+        "height": 1000,
+        "alt": "Islamic festival at the centre, photo 5 of 7"
+      },
+      {
+        "src": "/media/islamic-festival/06.webp",
+        "width": 1200,
+        "height": 1300,
+        "alt": "Islamic festival at the centre, photo 6 of 7"
+      }
+    ]
+  },
+  "appeal": {
+    "heading": "Help build our new mosque",
+    "intro": "Inverclyde Muslim Centre is raising funds for a new building. Your gift supports the next chapter of our community.",
+    "button": "Donate to the new building",
+    "amounts": [
+      10,
+      25,
+      50,
+      100
+    ],
+    "defaultAmount": 50,
+    "future": {
+      "title": "New Building Appeal",
+      "raised": null,
+      "target": null
+    },
+    "general": {
+      "title": "General Mosque Fund"
+    },
+    "video": null,
+    "bank": {
+      "bank": "",
+      "accountName": "",
+      "accountNumber": "",
+      "sortCode": ""
+    },
+    "exterior": {
+      "src": "/media/future-mosque/01.webp",
+      "width": 1024,
+      "height": 576,
+      "alt": "3D design of the new Inverclyde Muslim Centre, with its name and a domed crescent above the entrance"
+    },
+    "designsTitle": "What you are helping to build",
+    "designsText": "These 3D images show the design concepts for the new building.",
+    "designs": [
+      {
+        "src": "/media/new-building/01.webp",
+        "width": 471,
+        "height": 893,
+        "alt": "3D design for the new building: mihrab with patterned tile columns"
+      },
+      {
+        "src": "/media/new-building/02.webp",
+        "width": 471,
+        "height": 832,
+        "alt": "3D design for the new building: prayer hall windows and carpet"
+      },
+      {
+        "src": "/media/new-building/03.webp",
+        "width": 471,
+        "height": 833,
+        "alt": "3D design for the new building: prayer hall looking towards the mihrab"
+      },
+      {
+        "src": "/media/new-building/04.webp",
+        "width": 471,
+        "height": 833,
+        "alt": "3D design for the new building: prayer hall with a tall window"
+      },
+      {
+        "src": "/media/new-building/05.webp",
+        "width": 471,
+        "height": 833,
+        "alt": "3D design for the new building: entrance wall with an archway picture and shelves"
+      },
+      {
+        "src": "/media/new-building/06.webp",
+        "width": 471,
+        "height": 833,
+        "alt": "3D design for the new building: shelves and an archway picture"
+      },
+      {
+        "src": "/media/new-building/07.webp",
+        "width": 471,
+        "height": 833,
+        "alt": "3D design for the new building: mihrab seen from the side"
+      },
+      {
+        "src": "/media/new-building/08.webp",
+        "width": 471,
+        "height": 833,
+        "alt": "3D design for the new building: prayer hall ceiling and windows"
+      },
+      {
+        "src": "/media/new-building/09.webp",
+        "width": 471,
+        "height": 832,
+        "alt": "3D design for the new building: panelled wall and patterned carpet"
+      },
+      {
+        "src": "/media/new-building/10.webp",
+        "width": 471,
+        "height": 833,
+        "alt": "3D design for the new building: white wall panelling"
+      },
+      {
+        "src": "/media/new-building/11.webp",
+        "width": 471,
+        "height": 833,
+        "alt": "3D design for the new building: marble column and hanging lights"
+      },
+      {
+        "src": "/media/new-building/12.webp",
+        "width": 471,
+        "height": 832,
+        "alt": "3D design for the new building: marble column in the prayer hall"
+      },
+      {
+        "src": "/media/new-building/13.webp",
+        "width": 471,
+        "height": 714,
+        "alt": "3D design for the new building: wall with hanging lights"
+      },
+      {
+        "src": "/media/new-building/14.webp",
+        "width": 471,
+        "height": 833,
+        "alt": "3D design for the new building: prayer hall seen past a marble column"
+      },
+      {
+        "src": "/media/new-building/15.webp",
+        "width": 471,
+        "height": 833,
+        "alt": "3D design for the new building: ceiling with inset lighting"
+      }
+    ],
+    "generalTitle": "Give to the mosque’s daily running",
+    "generalText": "The General Mosque Fund supports the mosque and the community it serves.",
+    "achievedTitle": "What we have achieved together",
+    "achievedText": "Our appeal for a graveyard space has succeeded. Greenock Cemetery now has a dedicated Muslim burial area. Dr Yaqub Zaki, known as Greenock’s first Muslim, was the first to be laid to rest there.",
+    "achievedLabel": "Read the story",
+    "achievedLink": "/muslim-burial-area",
+    "questions": [],
+    "shareTitle": "Share the appeal"
+  },
+  "news": {
+    "items": [
+      {
+        "title": "Our community has its own burial area",
+        "slug": "muslim-burial-area",
+        "date": "",
+        "summary": "Greenock Cemetery now has a dedicated Muslim burial area. Dr Yaqub Zaki, known as Greenock’s first Muslim, was the first to be laid to rest there.",
+        "linkLabel": "Read the story",
+        "link": "/muslim-burial-area",
+        "body": "",
+        "photos": [],
+        "videos": []
+      },
+      {
+        "title": "2026 Ramadan update",
+        "slug": "ramadan-update",
+        "date": "",
+        "summary": "Alhamdulillah, this Ramadan IMC was blessed to serve Iftar meals to 60–80 people daily.",
+        "linkLabel": "Read the Ramadan update",
+        "link": "",
+        "body": "Assalamu Alaikum dear brothers and sisters!\n\nAlhamdulillah, this Ramadan IMC was blessed to serve Iftar meals to 60–80 people daily. May Allah shower His mercy and blessings on everyone who participated in Iftar, their families, and our amazing volunteers.\n\nMay Allah give a big reward for everyone’s contribution, effort, and generosity. It is because of you that this blessed month was made so special.\n\nWe are also grateful that our efforts were recognised by:\n\n- MP Martin McCluskey, who sent a Ramadan greeting acknowledging IMC’s work.\n- Prime Minister Keir Starmer, who also sent a Ramadan greeting letter.\n\nJazakAllahu Khair",
+        "photos": [],
+        "videos": [
+          {
+            "src": "/files/ramadan-2026.mp4",
+            "poster": null,
+            "title": "2026 Ramadan update"
+          }
+        ]
+      },
+      {
+        "title": "Working with local authorities",
+        "slug": "local-authorities",
+        "date": "",
+        "summary": "Inverclyde Muslim Centre is proud to work closely with our local authorities, including the council, councillors, MSPs, MPs, and the police.",
+        "linkLabel": "See how we work together",
+        "link": "/local-authorities",
+        "body": "",
+        "photos": [],
+        "videos": []
+      }
+    ]
+  },
+  "services": {
+    "title": "Our services",
+    "intro": "IMC Mosque is a welcoming place of worship and community for people of all backgrounds. We provide space for daily prayers, Jumu’ah, learning, and community activities, fostering faith, unity, and understanding across Inverclyde.",
+    "body": "## Funeral services\n\nPlease [contact the centre](/contact) for guidance on funeral arrangements. Greenock Cemetery now has [a dedicated Muslim burial area](/muslim-burial-area).",
+    "items": [
+      {
+        "title": "Daily Prayers",
+        "link": "/prayer-times",
+        "description": "The five daily prayers in congregation, Friday Jumu’ah, and Eid prayers, in a peaceful place for worship and reflection.",
+        "photo": {
+          "src": "/media/services/01.webp",
+          "width": 1300,
+          "height": 800,
+          "alt": "Services at Inverclyde Muslim Centre, photo 1 of 6"
+        }
+      },
+      {
+        "title": "Children’s Classes",
+        "link": "/children-classes",
+        "description": "Islamic education, character building and a love for learning, Monday to Friday.",
+        "photo": {
+          "src": "/media/services/02.webp",
+          "width": 1300,
+          "height": 600,
+          "alt": "Services at Inverclyde Muslim Centre, photo 2 of 6"
+        }
+      },
+      {
+        "title": "Sport Activities",
+        "link": "/sport-activities",
+        "description": "A safe, fun and engaging youth club for young people, every Wednesday.",
+        "photo": {
+          "src": "/media/services/03.webp",
+          "width": 1300,
+          "height": 700,
+          "alt": "Services at Inverclyde Muslim Centre, photo 3 of 6"
+        }
+      },
+      {
+        "title": "Food Programmes",
+        "link": "/food-programmes",
+        "description": "Daily iftar in Ramadan, and cooked meals for refugees and people in need.",
+        "photo": {
+          "src": "/media/services/04.webp",
+          "width": 1024,
+          "height": 768,
+          "alt": "Services at Inverclyde Muslim Centre, photo 4 of 6"
+        }
+      },
+      {
+        "title": "Community Program",
+        "link": "/community-program",
+        "description": "Activities that encourage dialogue, mutual respect and cooperation.",
+        "photo": {
+          "src": "/media/services/05.webp",
+          "width": 1024,
+          "height": 768,
+          "alt": "Services at Inverclyde Muslim Centre, photo 5 of 6"
+        }
+      },
+      {
+        "title": "Islamic Festivals",
+        "link": "/islamic-festival",
+        "description": "Eid ul Fitr and Eid ul Adha celebrations that welcome the whole community.",
+        "photo": {
+          "src": "/media/services/06.webp",
+          "width": 1200,
+          "height": 800,
+          "alt": "Services at Inverclyde Muslim Centre, photo 6 of 6"
+        }
+      }
+    ]
+  },
+  "people": {
+    "items": [
+      {
+        "name": "Mohammed Akhtar",
+        "role": "Chairman",
+        "photo": {
+          "src": "/media/people/01.webp",
+          "width": 768,
+          "height": 804,
+          "alt": "Inverclyde Muslim Centre, photo 1 of 6"
+        },
+        "team": true,
+        "mosque": true
+      },
+      {
+        "name": "Imam Bilal",
+        "role": "",
+        "photo": {
+          "src": "/media/people/06.webp",
+          "width": 768,
+          "height": 1024,
+          "alt": "Inverclyde Muslim Centre, photo 6 of 6"
+        },
+        "team": false,
+        "mosque": true
+      },
+      {
+        "name": "Hamid Akhtar",
+        "role": "",
+        "photo": {
+          "src": "/media/people/02.webp",
+          "width": 768,
+          "height": 1024,
+          "alt": "Inverclyde Muslim Centre, photo 2 of 6"
+        },
+        "team": true,
+        "mosque": true
+      },
+      {
+        "name": "Abdul Wajid",
+        "role": "",
+        "photo": {
+          "src": "/media/people/03.webp",
+          "width": 783,
+          "height": 677,
+          "alt": "Inverclyde Muslim Centre, photo 3 of 6"
+        },
+        "team": true,
+        "mosque": true
+      },
+      {
+        "name": "Rana Saleem",
+        "role": "",
+        "photo": {
+          "src": "/media/people/04.webp",
+          "width": 768,
+          "height": 1024,
+          "alt": "Inverclyde Muslim Centre, photo 4 of 6"
+        },
+        "team": true,
+        "mosque": true
+      },
+      {
+        "name": "Abdul Wahid",
+        "role": "",
+        "photo": {
+          "src": "/media/people/05.webp",
+          "width": 858,
+          "height": 1024,
+          "alt": "Inverclyde Muslim Centre, photo 5 of 6"
+        },
+        "team": true,
+        "mosque": true
+      }
+    ]
+  },
+  "mosque": {
+    "title": "Our mosque",
+    "intro": "The management of Inverclyde Muslim Centre works tirelessly to enhance and develop the centre, serving the needs of the local community while continuously improving its facilities and infrastructure.",
+    "body": "Through dedicated effort and careful planning, they strive to ensure the centre remains presentable, welcoming, and accessible to all, providing a positive environment that supports worship, community engagement, and social development.\n\nPromoting Islamic values through education, events, and community activities.",
+    "tiles": [
+      {
+        "title": "Current mosque",
+        "link": "/current-mosque",
+        "photo": {
+          "src": "/media/mosque/01.webp",
+          "width": 1200,
+          "height": 1000,
+          "alt": "Inverclyde Muslim Centre, photo 1 of 3"
+        }
+      },
+      {
+        "title": "Future mosque",
+        "link": "/future-mosque",
+        "photo": {
+          "src": "/media/future-mosque/01.webp",
+          "width": 1024,
+          "height": 576,
+          "alt": "3D design concept for the new building"
+        }
+      },
+      {
+        "title": "Old building",
+        "link": "/old-building",
+        "photo": {
+          "src": "/media/mosque/03.webp",
+          "width": 1200,
+          "height": 1000,
+          "alt": "Inverclyde Muslim Centre, photo 3 of 3"
+        }
+      }
+    ],
+    "peopleTitle": "Collaborators in the mosque",
+    "peopleText": "Whether you’re seeking information about our services, interested in volunteering, or just want to say hello, we’re only a message away. [Contact us](/contact) and let’s start a conversation."
+  },
+  "future": {
+    "title": "Future mosque",
+    "intro": "The centre is now raising funds for a new building. These images show the design concepts for the project.",
+    "body": "",
+    "insideTitle": "Inside the new building"
+  },
+  "about": {
+    "title": "Our story and community bonds",
+    "intro": "",
+    "body": "The Muslim community in Inverclyde began to grow from 2010, with many Muslims coming to the area for work and business. At that time, there was no local prayer facility, and the nearest Islamic centre was in Glasgow, around 23 miles away.\n\nTo support the community, Friday (Jumu’ah) prayers were first arranged above the Gift Centre shop. When the shop closed, Mohammed Akhtar continued to support the community by arranging Friday prayers above his shop, allowing local Muslims to pray together.\n\nFrom 2015 onwards, Inverclyde, especially Greenock, welcomed many Syrian and Afghan refugees. The Muslim community worked closely with these families to support their religious and community needs and help them settle into their new lives.\n\nIn 2018, Mohammed Akhtar, founder of **Inverclyde Muslim Centre**, worked with local businessmen and community members to formally establish the centre as a place of worship and community support.\n\nToday, the Inverclyde Muslim Centre serves many different nationalities and is run entirely by volunteers. The centre provides a space for prayer, learning, and community activities.\n\nThe doors of Inverclyde Muslim Centre are open to all. We welcome people of all backgrounds and faiths, including schools, local organisations, and individuals who wish to learn more about Islam. The centre continues to play an important role in supporting the Muslim community and promoting understanding across Inverclyde.",
+    "teamTitle": "Foundation and management team",
+    "valuesTitle": "Our values",
+    "valuesText": "We want the centre to be a warm, inclusive place for worship, supported by caring and professional people who serve the community.",
+    "values": [
+      {
+        "title": "Professionalism",
+        "text": "We strive to do our best in everything. The centre management works to keep the centre welcoming, safe, and well-run."
+      },
+      {
+        "title": "Diversity",
+        "text": "We represent and serve everyone in the community. Women, young people, and people from all backgrounds are encouraged to take part and help shape the centre."
+      },
+      {
+        "title": "Education",
+        "text": "We aim to be a centre of Islamic knowledge. Our experienced Imams provide learning for all ages, from children to the elderly."
+      },
+      {
+        "title": "Services",
+        "text": "We help those in need, care for the elderly, support mothers with young children, and create fun and inspiring activities for young people."
+      },
+      {
+        "title": "Maintenance",
+        "text": "We take care of the centre. Cleanliness, safety, and building improvements are always a priority, with professional guidance when needed."
+      },
+      {
+        "title": "Engagement",
+        "text": "We are active in the local and wider community. We encourage volunteering, cooperation, and helping one another to build a stronger, more connected community."
+      }
+    ],
+    "photos": [
+      {
+        "src": "/media/about-us/01.webp",
+        "width": 1024,
+        "height": 768,
+        "alt": "Inverclyde Muslim Centre and its community, photo 1 of 4"
+      },
+      {
+        "src": "/media/about-us/02.webp",
+        "width": 1024,
+        "height": 768,
+        "alt": "Inverclyde Muslim Centre and its community, photo 2 of 4"
+      },
+      {
+        "src": "/media/about-us/03.webp",
+        "width": 1024,
+        "height": 768,
+        "alt": "Inverclyde Muslim Centre and its community, photo 3 of 4"
+      },
+      {
+        "src": "/media/about-us/04.webp",
+        "width": 723,
+        "height": 1024,
+        "alt": "Inverclyde Muslim Centre and its community, photo 4 of 4"
+      }
+    ]
+  },
+  "burial": {
+    "title": "A Muslim burial area in Greenock",
+    "intro": "The community asked for a place to bury its loved ones close to home. Greenock Cemetery now has one.",
+    "body": "## A need close to home\n\nMuslim funerals call for a burial space of their own, and Inverclyde did not have one. Families who wanted a traditional burial had to travel to Glasgow. In 2024 the centre’s committee asked Inverclyde Council to set land aside, so that people could be laid to rest in the place where they had lived.\n\n## The burial area opens\n\nThat request has been answered. There is now a dedicated Muslim burial area in Greenock Cemetery, and the first funeral took place there in December 2026. When the centre shared the news that it was ready to use, only a little work remained on the drainage and headstone.\n\nThe centre thanks Martin McCluskey MP, Provost Drew McKenzie and Inverclyde Council for their support in securing and creating it, and everyone in the community who helped.",
+    "photo": {
+      "src": "/media/muslim-burial-area/01.webp",
+      "width": 682,
+      "height": 715,
+      "alt": "Work under way to prepare the Muslim burial area, with a long trench dug across the grass"
+    },
+    "photoCaption": "Preparing the burial area",
+    "message": "It’s such a relief to know we have a place ready for our family if we ever need it. May Allah protect us all and grant us peace.",
+    "messageFrom": "From the message shared with our community",
+    "portrait": {
+      "src": "/media/muslim-burial-area/dr-yaqub-zaki.webp",
+      "width": 340,
+      "height": 510,
+      "alt": "Dr Yaqub Zaki in an armchair, holding a book"
+    },
+    "arabic": "إنا لله وإنا إليه راجعون",
+    "name": "Dr Yaqub Zaki",
+    "years": "1934 to 2026",
+    "lifeTitle": "The first person laid to rest here",
+    "life": "Dr Yaqub Zaki was born James Dickie in 1934. He embraced Islam in 1950, while still a teenager, and is remembered as the first Muslim in Greenock.\n\nHe became a scholar of Islamic architecture, theology and the history of Muslim Spain. He lectured in Islamic studies at Lancaster University, was a visiting lecturer at Harvard, and spoke Arabic, Spanish and Portuguese.\n\nLater in life he returned to Greenock and worked with Inverclyde Muslim Centre. Local Islamic faith leaders looked after him in his last years. He had no known surviving relatives, so the centre arranged his funeral according to the wishes he had shared with us.\n\nThe first Muslim in Greenock became the first person laid to rest in its Muslim burial area. May Allah have mercy on him and grant him Jannah. Ameen.",
+    "sources": [
+      {
+        "title": "Greenock Telegraph, 29 December 2026",
+        "link": "https://www.greenocktelegraph.co.uk/news/26841726.greenocks-first-muslim-buried-new-burial-area/"
+      },
+      {
+        "title": "Crescent International, 30 December 2026",
+        "link": "https://crescentinternational.substack.com/p/dr-yaqub-zaki-former-contributor"
+      }
+    ],
+    "funeralTitle": "The day of the funeral",
+    "funeralText": "The community came together at Greenock Cemetery to lay Dr Yaqub Zaki to rest.",
+    "funeralItems": [
+      {
+        "caption": "The hearse at the cemetery",
+        "video": {
+          "src": "/media/dr-zaki-funeral/hearse.mp4",
+          "poster": "/media/dr-zaki-funeral/hearse.webp",
+          "title": "The hearse at the cemetery"
+        },
+        "photo": null
+      },
+      {
+        "caption": "Carrying the coffin",
+        "video": {
+          "src": "/media/dr-zaki-funeral/coffin.mp4",
+          "poster": "/media/dr-zaki-funeral/coffin.webp",
+          "title": "Carrying the coffin"
+        },
+        "photo": null
+      },
+      {
+        "caption": "Mourners at the graveside",
+        "video": {
+          "src": "/media/dr-zaki-funeral/graveside.mp4",
+          "poster": "/media/dr-zaki-funeral/graveside.webp",
+          "title": "Mourners at the graveside"
+        },
+        "photo": null
+      },
+      {
+        "caption": "Filling the grave",
+        "video": {
+          "src": "/media/dr-zaki-funeral/burial.mp4",
+          "poster": "/media/dr-zaki-funeral/burial.webp",
+          "title": "Filling the grave"
+        },
+        "photo": null
+      },
+      {
+        "caption": "Prayers at the grave",
+        "video": {
+          "src": "/media/dr-zaki-funeral/flowers.mp4",
+          "poster": "/media/dr-zaki-funeral/flowers.webp",
+          "title": "Prayers at the grave"
+        },
+        "photo": null
+      },
+      {
+        "caption": "Planting flowers on the grave",
+        "video": null,
+        "photo": {
+          "src": "/media/dr-zaki-funeral/01.webp",
+          "width": 1200,
+          "height": 1600,
+          "alt": "Planting flowers on the grave"
+        }
+      }
+    ],
+    "centreTitle": "At the centre",
+    "centreText": "People read the Qur’an together and shared a meal.",
+    "centreItems": [
+      {
+        "caption": "Reading the Qur’an",
+        "video": {
+          "src": "/media/dr-zaki-funeral/quran.mp4",
+          "poster": "/media/dr-zaki-funeral/quran.webp",
+          "title": "Reading the Qur’an"
+        },
+        "photo": null
+      },
+      {
+        "caption": "Sharing a meal",
+        "video": {
+          "src": "/media/dr-zaki-funeral/meal.mp4",
+          "poster": "/media/dr-zaki-funeral/meal.webp",
+          "title": "Sharing a meal"
+        },
+        "photo": null
+      }
+    ],
+    "centrePhotos": [
+      {
+        "src": "/media/dr-zaki-funeral/02.webp",
+        "width": 768,
+        "height": 1024,
+        "alt": "People sharing a meal at the centre on the day of Dr Yaqub Zaki’s funeral, photo 2 of 7"
+      },
+      {
+        "src": "/media/dr-zaki-funeral/03.webp",
+        "width": 768,
+        "height": 1024,
+        "alt": "People sharing a meal at the centre on the day of Dr Yaqub Zaki’s funeral, photo 3 of 7"
+      },
+      {
+        "src": "/media/dr-zaki-funeral/04.webp",
+        "width": 768,
+        "height": 1024,
+        "alt": "People sharing a meal at the centre on the day of Dr Yaqub Zaki’s funeral, photo 4 of 7"
+      },
+      {
+        "src": "/media/dr-zaki-funeral/05.webp",
+        "width": 768,
+        "height": 1024,
+        "alt": "People sharing a meal at the centre on the day of Dr Yaqub Zaki’s funeral, photo 5 of 7"
+      },
+      {
+        "src": "/media/dr-zaki-funeral/06.webp",
+        "width": 768,
+        "height": 1024,
+        "alt": "People sharing a meal at the centre on the day of Dr Yaqub Zaki’s funeral, photo 6 of 7"
+      },
+      {
+        "src": "/media/dr-zaki-funeral/07.webp",
+        "width": 768,
+        "height": 1024,
+        "alt": "People sharing a meal at the centre on the day of Dr Yaqub Zaki’s funeral, photo 7 of 7"
+      }
+    ]
+  },
+  "media": {
+    "title": "Media",
+    "intro": "Our role is to connect people, share stories that matter, and ensure every voice in our community is heard.",
+    "videos": [
+      {
+        "src": "/files/ramadan-2026.mp4",
+        "poster": null,
+        "title": "2026 Ramadan update"
+      }
+    ],
+    "photosTitle": "Photo gallery",
+    "photos": [
+      {
+        "src": "/media/media/01.webp",
+        "width": 943,
+        "height": 1386,
+        "alt": "Community life at Inverclyde Muslim Centre, photo 1 of 6"
+      },
+      {
+        "src": "/media/media/02.webp",
+        "width": 764,
+        "height": 1024,
+        "alt": "Community life at Inverclyde Muslim Centre, photo 2 of 6"
+      },
+      {
+        "src": "/media/media/03.webp",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Community life at Inverclyde Muslim Centre, photo 3 of 6"
+      },
+      {
+        "src": "/media/media/04.webp",
+        "width": 1200,
+        "height": 1300,
+        "alt": "Community life at Inverclyde Muslim Centre, photo 4 of 6"
+      },
+      {
+        "src": "/media/media/05.webp",
+        "width": 1200,
+        "height": 1300,
+        "alt": "Community life at Inverclyde Muslim Centre, photo 5 of 6"
+      },
+      {
+        "src": "/media/media/06.webp",
+        "width": 1200,
+        "height": 1300,
+        "alt": "Community life at Inverclyde Muslim Centre, photo 6 of 6"
+      }
+    ]
+  },
+  "prayer": {
+    "title": "Prayer times",
+    "intro": "The five daily prayers in congregation, Friday Jumu’ah, and Eid prayers.",
+    "timetable": []
+  },
+  "contact": {
+    "title": "Reach out and connect",
+    "formTitle": "Send us a message"
+  },
+  "volunteer": {
+    "title": "Volunteer with IMC",
+    "intro": "If you are interested and have time to give, please complete the form below. Brothers and sisters welcome.",
+    "body": "If there are other expertise or types of voluntary support you can offer, please also get in touch. You may opt out at any time if your circumstances change.\n\nMay Allah swt accept everyone’s efforts and reward you with every footstep you take in this path (Ameen).",
+    "areas": [
+      "Housekeeping",
+      "Groundskeeping",
+      "Events",
+      "Media & Technology",
+      "Accounting & Bookkeeping (Xero)",
+      "Boys Youth Club",
+      "Girls Youth Club",
+      "Poverty Relief",
+      "Ramadhan",
+      "Education",
+      "Funerals (Male)",
+      "Funerals (Female)",
+      "New to Islam (Male)",
+      "New to Islam (Female)",
+      "Elderly Care",
+      "Other"
+    ],
+    "consents": [
+      "I confirm that I will follow instructions from the IMC Volunteer Leads",
+      "I have read the IMC Volunteer Policy",
+      "I agree to IMC contacting me regarding this volunteering opportunity via WhatsApp"
+    ],
+    "policy": "/files/volunteer-policy.pdf"
+  },
+  "pages": {
+    "items": [
+      {
+        "slug": "children-classes",
+        "title": "Children’s classes",
+        "intro": "Nurturing young minds with quality Islamic education in a supportive and disciplined environment.",
+        "body": "We are pleased to offer regular children’s classes conducted under the supervision of Mufti Bilal, ensuring authentic guidance and moral development.\n\n## Class schedule\n\nMonday to Friday, 5:00 PM to 7:00 PM\n\n## Who can join\n\nOur classes are open to both boys and girls, with appropriate arrangements to maintain comfort, discipline, and Islamic values.\n\n## Why choose IMC\n\n- Experienced and knowledgeable supervision\n- Focus on Islamic learning and character building\n- Safe and respectful learning environment\n- Consistent weekday schedule for better learning continuity\n\n## Admissions and information\n\nParents and guardians interested in enrolling their children or learning more about the programme are encouraged to [contact IMC management](/contact) for complete details regarding admissions, curriculum, and guidelines.\n\n## Our Imam Bilal\n\nOur young children are learning to read and recite prayers beautifully through the tilawat of our Imam Bilal. This is helping them build strong pronunciation, confidence, and a deep love for the Qur’an from an early age.",
+        "videos": [
+          {
+            "src": "/files/imam-bilal.mp4",
+            "poster": null,
+            "title": "Imam Bilal and children’s learning"
+          }
+        ],
+        "button": {
+          "label": "",
+          "link": ""
+        },
+        "photos": [
+          {
+            "src": "/media/children-classes/01.webp",
+            "width": 947,
+            "height": 1255,
+            "alt": "Children’s classes at Inverclyde Muslim Centre"
+          }
+        ],
+        "appeal": true
+      },
+      {
+        "slug": "sport-activities",
+        "title": "IMC Youth Club",
+        "intro": "A weekly Youth Club providing a safe, fun, and engaging environment for young people.",
+        "body": "The Youth Club takes place every Wednesday, giving young people the opportunity to relax, socialise, and build positive friendships within the community.\n\n## Our youth playroom includes\n\n- Table tennis\n- Pool table\n- Foosball table\n- Air hockey\n- PlayStation and other games",
+        "videos": [],
+        "button": {
+          "label": "Join us on WhatsApp",
+          "link": "https://chat.whatsapp.com/CeuTcJRz2DQ2LY5DWlGWYD"
+        },
+        "photos": [
+          {
+            "src": "/media/sport-activities/01.webp",
+            "width": 1024,
+            "height": 1536,
+            "alt": "The IMC Youth Club playroom, photo 1 of 4"
+          },
+          {
+            "src": "/media/sport-activities/02.webp",
+            "width": 683,
+            "height": 1024,
+            "alt": "The IMC Youth Club playroom, photo 2 of 4"
+          },
+          {
+            "src": "/media/sport-activities/03.webp",
+            "width": 683,
+            "height": 1024,
+            "alt": "The IMC Youth Club playroom, photo 3 of 4"
+          },
+          {
+            "src": "/media/sport-activities/04.webp",
+            "width": 683,
+            "height": 1024,
+            "alt": "The IMC Youth Club playroom, photo 4 of 4"
+          }
+        ],
+        "appeal": true
+      },
+      {
+        "slug": "food-programmes",
+        "title": "Food programmes",
+        "intro": "IMC is committed to serving and supporting the community through regular food assistance initiatives.",
+        "body": "During the holy month of Ramadan, IMC organises daily iftar meals, bringing together people from diverse nationalities, cultures, and backgrounds to break their fast in a spirit of unity and compassion. These gatherings not only provide nourishing, freshly cooked food but also create a sense of belonging and togetherness within the community.\n\nBeyond Ramadan, IMC continues its humanitarian efforts by providing cooked meals to refugees and vulnerable individuals from time to time. These initiatives aim to support those facing hardship, food insecurity, and displacement, ensuring that no one in the community is left without care and dignity.\n\nThrough these ongoing efforts, IMC strives to promote generosity, inclusion, and social responsibility while strengthening community bonds.",
+        "videos": [],
+        "button": {
+          "label": "",
+          "link": ""
+        },
+        "photos": [
+          {
+            "src": "/media/food-programmes/01.webp",
+            "width": 768,
+            "height": 1024,
+            "alt": "Food programmes at Inverclyde Muslim Centre, photo 1 of 13"
+          },
+          {
+            "src": "/media/food-programmes/02.webp",
+            "width": 768,
+            "height": 1024,
+            "alt": "Food programmes at Inverclyde Muslim Centre, photo 2 of 13"
+          },
+          {
+            "src": "/media/food-programmes/03.webp",
+            "width": 768,
+            "height": 1024,
+            "alt": "Food programmes at Inverclyde Muslim Centre, photo 3 of 13"
+          },
+          {
+            "src": "/media/food-programmes/04.webp",
+            "width": 768,
+            "height": 1024,
+            "alt": "Food programmes at Inverclyde Muslim Centre, photo 4 of 13"
+          },
+          {
+            "src": "/media/food-programmes/05.webp",
+            "width": 768,
+            "height": 1024,
+            "alt": "Food programmes at Inverclyde Muslim Centre, photo 5 of 13"
+          },
+          {
+            "src": "/media/food-programmes/06.webp",
+            "width": 768,
+            "height": 1024,
+            "alt": "Food programmes at Inverclyde Muslim Centre, photo 6 of 13"
+          },
+          {
+            "src": "/media/food-programmes/07.webp",
+            "width": 768,
+            "height": 1024,
+            "alt": "Food programmes at Inverclyde Muslim Centre, photo 7 of 13"
+          },
+          {
+            "src": "/media/food-programmes/08.webp",
+            "width": 768,
+            "height": 1024,
+            "alt": "Food programmes at Inverclyde Muslim Centre, photo 8 of 13"
+          },
+          {
+            "src": "/media/food-programmes/09.webp",
+            "width": 768,
+            "height": 1024,
+            "alt": "Food programmes at Inverclyde Muslim Centre, photo 9 of 13"
+          },
+          {
+            "src": "/media/food-programmes/10.webp",
+            "width": 768,
+            "height": 1024,
+            "alt": "Food programmes at Inverclyde Muslim Centre, photo 10 of 13"
+          },
+          {
+            "src": "/media/food-programmes/11.webp",
+            "width": 768,
+            "height": 1024,
+            "alt": "Food programmes at Inverclyde Muslim Centre, photo 11 of 13"
+          },
+          {
+            "src": "/media/food-programmes/12.webp",
+            "width": 768,
+            "height": 1024,
+            "alt": "Food programmes at Inverclyde Muslim Centre, photo 12 of 13"
+          },
+          {
+            "src": "/media/food-programmes/13.webp",
+            "width": 768,
+            "height": 1024,
+            "alt": "Food programmes at Inverclyde Muslim Centre, photo 13 of 13"
+          }
+        ],
+        "appeal": true
+      },
+      {
+        "slug": "community-program",
+        "title": "Community programme",
+        "intro": "Bringing people together in a friendly and welcoming environment.",
+        "body": "Inverclyde Muslim Centre runs a range of community programmes and arranges activities from time to time. These programmes help individuals meet one another, understand different values and cultures, and make new friends while strengthening community relations.",
+        "videos": [],
+        "button": {
+          "label": "Join us on WhatsApp",
+          "link": "https://chat.whatsapp.com/CeuTcJRz2DQ2LY5DWlGWYD"
+        },
+        "photos": [
+          {
+            "src": "/media/community-program/01.webp",
+            "width": 1024,
+            "height": 768,
+            "alt": "Community programme at the centre, photo 1 of 9"
+          },
+          {
+            "src": "/media/community-program/02.webp",
+            "width": 1024,
+            "height": 768,
+            "alt": "Community programme at the centre, photo 2 of 9"
+          },
+          {
+            "src": "/media/community-program/03.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "Community programme at the centre, photo 3 of 9"
+          },
+          {
+            "src": "/media/community-program/04.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "Community programme at the centre, photo 4 of 9"
+          },
+          {
+            "src": "/media/community-program/05.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "Community programme at the centre, photo 5 of 9"
+          },
+          {
+            "src": "/media/community-program/06.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "Community programme at the centre, photo 6 of 9"
+          },
+          {
+            "src": "/media/community-program/07.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "Community programme at the centre, photo 7 of 9"
+          },
+          {
+            "src": "/media/community-program/08.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "Community programme at the centre, photo 8 of 9"
+          },
+          {
+            "src": "/media/community-program/09.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "Community programme at the centre, photo 9 of 9"
+          }
+        ],
+        "appeal": true
+      },
+      {
+        "slug": "islamic-festival",
+        "title": "Islamic festivals",
+        "intro": "",
+        "body": "Inverclyde Muslim Centre organises Islamic festivals where members of the local community are welcomed into the Centre to meet, connect, and learn about one another. These celebrations include major Islamic occasions such as Eid ul Fitr and Eid ul Adha, fostering understanding, togetherness, and community spirit.",
+        "videos": [],
+        "button": {
+          "label": "",
+          "link": ""
+        },
+        "photos": [
+          {
+            "src": "/media/islamic-festival/01.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "Islamic festival at the centre, photo 1 of 7"
+          },
+          {
+            "src": "/media/islamic-festival/02.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "Islamic festival at the centre, photo 2 of 7"
+          },
+          {
+            "src": "/media/islamic-festival/03.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "Islamic festival at the centre, photo 3 of 7"
+          },
+          {
+            "src": "/media/islamic-festival/04.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "Islamic festival at the centre, photo 4 of 7"
+          },
+          {
+            "src": "/media/islamic-festival/05.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "Islamic festival at the centre, photo 5 of 7"
+          },
+          {
+            "src": "/media/islamic-festival/06.webp",
+            "width": 1200,
+            "height": 1300,
+            "alt": "Islamic festival at the centre, photo 6 of 7"
+          },
+          {
+            "src": "/media/islamic-festival/07.webp",
+            "width": 1200,
+            "height": 1300,
+            "alt": "Islamic festival at the centre, photo 7 of 7"
+          }
+        ],
+        "appeal": true
+      },
+      {
+        "slug": "local-authorities",
+        "title": "Working with local authorities",
+        "intro": "",
+        "body": "Inverclyde Muslim Centre is proud to work closely with local authorities, Police Scotland, councillors, MPs, and MSPs to discuss community issues and seek their guidance. Together, we aim to improve cooperation with all communities and continue building Inverclyde as a strong, inclusive, and multicultural society.\n\n[Contact us](/contact)",
+        "videos": [],
+        "button": {
+          "label": "",
+          "link": ""
+        },
+        "photos": [
+          {
+            "src": "/media/local-authorities/01.webp",
+            "width": 768,
+            "height": 1024,
+            "alt": "Working with local authorities, photo 1 of 10"
+          },
+          {
+            "src": "/media/local-authorities/02.webp",
+            "width": 394,
+            "height": 557,
+            "alt": "Working with local authorities, photo 2 of 10"
+          },
+          {
+            "src": "/media/local-authorities/03.webp",
+            "width": 390,
+            "height": 558,
+            "alt": "Working with local authorities, photo 3 of 10"
+          },
+          {
+            "src": "/media/local-authorities/04.webp",
+            "width": 1024,
+            "height": 768,
+            "alt": "Working with local authorities, photo 4 of 10"
+          },
+          {
+            "src": "/media/local-authorities/05.webp",
+            "width": 1024,
+            "height": 768,
+            "alt": "Working with local authorities, photo 5 of 10"
+          },
+          {
+            "src": "/media/local-authorities/06.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "Working with local authorities, photo 6 of 10"
+          },
+          {
+            "src": "/media/local-authorities/07.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "Working with local authorities, photo 7 of 10"
+          },
+          {
+            "src": "/media/local-authorities/08.webp",
+            "width": 1200,
+            "height": 650,
+            "alt": "Working with local authorities, photo 8 of 10"
+          },
+          {
+            "src": "/media/local-authorities/09.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "Working with local authorities, photo 9 of 10"
+          },
+          {
+            "src": "/media/local-authorities/10.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "Working with local authorities, photo 10 of 10"
+          }
+        ],
+        "appeal": true
+      },
+      {
+        "slug": "current-mosque",
+        "title": "Current mosque",
+        "intro": "Our place of worship at 9 Laird Street, Greenock.",
+        "body": "",
+        "videos": [],
+        "button": {
+          "label": "",
+          "link": ""
+        },
+        "photos": [
+          {
+            "src": "/media/current-mosque/01.webp",
+            "width": 1200,
+            "height": 1400,
+            "alt": "Inside the current mosque, photo 1 of 6"
+          },
+          {
+            "src": "/media/current-mosque/02.webp",
+            "width": 1200,
+            "height": 1400,
+            "alt": "Inside the current mosque, photo 2 of 6"
+          },
+          {
+            "src": "/media/current-mosque/03.webp",
+            "width": 1200,
+            "height": 1400,
+            "alt": "Inside the current mosque, photo 3 of 6"
+          },
+          {
+            "src": "/media/current-mosque/04.webp",
+            "width": 1200,
+            "height": 1450,
+            "alt": "Inside the current mosque, photo 4 of 6"
+          },
+          {
+            "src": "/media/current-mosque/05.webp",
+            "width": 1200,
+            "height": 1100,
+            "alt": "Inside the current mosque, photo 5 of 6"
+          },
+          {
+            "src": "/media/current-mosque/06.webp",
+            "width": 1200,
+            "height": 1100,
+            "alt": "Inside the current mosque, photo 6 of 6"
+          }
+        ],
+        "appeal": true
+      },
+      {
+        "slug": "old-building",
+        "title": "Old building",
+        "intro": "",
+        "body": "",
+        "videos": [],
+        "button": {
+          "label": "",
+          "link": ""
+        },
+        "photos": [
+          {
+            "src": "/media/old-building/01.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "The old building, photo 1 of 8"
+          },
+          {
+            "src": "/media/old-building/02.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "The old building, photo 2 of 8"
+          },
+          {
+            "src": "/media/old-building/03.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "The old building, photo 3 of 8"
+          },
+          {
+            "src": "/media/old-building/04.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "The old building, photo 4 of 8"
+          },
+          {
+            "src": "/media/old-building/05.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "The old building, photo 5 of 8"
+          },
+          {
+            "src": "/media/old-building/06.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "The old building, photo 6 of 8"
+          },
+          {
+            "src": "/media/old-building/07.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "The old building, photo 7 of 8"
+          },
+          {
+            "src": "/media/old-building/08.webp",
+            "width": 1200,
+            "height": 1000,
+            "alt": "The old building, photo 8 of 8"
+          }
+        ],
+        "appeal": true
+      },
+      {
+        "slug": "privacy-policy",
+        "title": "Privacy policy",
+        "intro": "Islamic Management Committee (IMC)",
+        "body": "## 1. Introduction\n\nThe Management Committee (IMC) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, store, and protect your personal data in accordance with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.\n\n## 2. Who we are\n\nIMC is the data controller for the personal data we collect and process. For any queries regarding this policy, please contact us at [inverclydemuslimcentre@gmail.com](mailto:inverclydemuslimcentre@gmail.com).\n\n## 3. What personal data we collect\n\nWe may collect and process the following personal data:\n\n- Name and contact details (e.g. phone number, email address)\n- Membership or attendance records\n- Donation and Gift Aid information\n- Education or service-related records\n- CCTV footage (where applicable, for security purposes)\n\n## 4. How we use your personal data\n\nWe use personal data to:\n\n- Manage membership, activities, and services\n- Communicate news, events, and announcements\n- Administer donations and Gift Aid\n- Provide religious, educational, and community services\n- Meet legal and regulatory obligations\n- Ensure the safety and security of our premises\n\n## 5. Legal basis for processing\n\nWe process personal data based on one or more of the following:\n\n- Your consent\n- Legal obligations (e.g. Gift Aid, employment law)\n- Legitimate interests of IMC as a not-for-profit religious organisation\n- Activities carried out in connection with our religious purposes\n\n## 6. Sharing your data\n\nYour personal data is treated as confidential and will not be shared except:\n\n- Where required by law (e.g. law enforcement or regulators)\n- With trusted service providers (such as secure IT or cloud services)\n- With your explicit consent\n\n## 7. How long we keep your data\n\nWe keep personal data only for as long as necessary:\n\n- Membership data: while you remain involved with IMC\n- Donation and financial records: as required by law\n- Education records: while services are being provided or fees are outstanding\n\n## 8. Your rights\n\nUnder data protection law, you have the right to:\n\n- Access your personal data\n- Request correction of inaccurate data\n- Request deletion of your data\n- Withdraw consent at any time\n- Restrict or object to processing\n- Lodge a complaint with the Information Commissioner’s Office (ICO)\n\n## 9. Contact and complaints\n\nTo exercise your rights or raise concerns, please contact IMC at the details above. You may also contact the Information Commissioner’s Office (ICO) via [www.ico.org.uk](https://www.ico.org.uk).",
+        "videos": [],
+        "button": {
+          "label": "",
+          "link": ""
+        },
+        "photos": [],
+        "appeal": true
+      }
+    ]
+  }
+}

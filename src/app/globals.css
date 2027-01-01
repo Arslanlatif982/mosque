@@ -179,7 +179,7 @@ h2 + .people { margin-top: 1.5rem; }
 .memorial { width: min(19rem, 100%); display: grid; gap: 0.35rem; text-align: center; }
 .memorial .arch { aspect-ratio: 340 / 510; margin-bottom: 0.9rem; }
 .memorial p { font-family: var(--font-display), serif; font-size: 1.9rem; line-height: 1.2; }
-.memorial p:nth-of-type(1) { font: 1.35rem/1.8 "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", serif; color: var(--bronze); }
+.memorial p[lang] { font: 1.35rem/1.8 "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", serif; color: var(--bronze); }
 .memorial p:last-child { font: 400 1.0625rem/1.5 var(--font-body), sans-serif; }
 .life h2 { margin-bottom: 1.25rem; }
 .life .fine { margin-top: 1.5rem; }

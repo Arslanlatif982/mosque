@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { site } from "@/content/site";
 
 const short = z.string().trim().min(1).max(100);
 const email = z.string().trim().email().max(255);
@@ -14,15 +13,16 @@ export const contactSchema = z.object({
   trap,
 });
 
-export const volunteerSchema = z.object({
+/** The areas and statements come from the panel. */
+export const volunteerSchema = (known: string[], statements: number) => z.object({
   name: short,
   email,
   title: short,
   phone: z.string().trim().min(5).max(40),
   availability: z.string().trim().min(1).max(1000),
   overnight: z.enum(["Yes", "No"]),
-  areas: z.array(z.string().refine((v) => site.volunteerAreas.includes(v))).min(1),
-  consents: z.array(z.boolean()).length(3).refine((v) => v.every(Boolean)),
+  areas: z.array(z.string().refine((v) => known.includes(v))).min(1),
+  consents: z.array(z.boolean()).length(statements).refine((v) => v.every(Boolean)),
   comments: z.string().max(4000),
   trap,
 });

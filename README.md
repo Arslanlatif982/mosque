@@ -13,25 +13,31 @@ npm run dev
 
 ## Change the content
 
-| What | Where |
-| --- | --- |
-| Contact details, team, appeal text, totals, bank details, appeal video | `src/content/site.ts` |
-| Page wording | `src/content/pages.ts` |
-| Photos | `public/media`, listed in `src/content/media.json` |
-| Videos and the volunteer policy | `public/files` |
+Log in at `/admin`. Every page, photo, video, menu, news post and person can be changed there, and changes show as soon as they are saved. Messages from the contact and volunteer forms are in the panel too. Each save keeps the version before it, under Earlier versions.
 
-`npm run media` downloads the photos listed in `scripts/media-sources.json` again. It rewrites `media.json`, so it only suits photos that are still online.
+To make a login, or set a new password, run this on the server as root:
 
-Fundraising progress, bank details and the appeal video stay hidden until real values are added. 
+```sh
+/opt/mosque/node/bin/node /var/www/mosque/current/panel-login.mjs
+```
 
-Prayer times are read every hour from the timetable on imcgreenock.co.uk (`src/lib/timetable.ts`), with a saved copy in `src/content/timetable.json` if that page cannot be reached. That timetable is calculated for London, without British Summer Time. Correct the location there and this site follows. Before moving the domain to this site, choose a new source, because the old page will be gone.
+How it works:
+
+- `src/content/schema.ts` defines every field. The site's types, the checks on saving and the panel's forms all come from it. To add a field, add it there and to `src/content/defaults.json`, then use it on the page.
+- `src/content/defaults.json` holds the starting content. Once a section is saved in the panel, the saved one is used.
+- Saved content, uploads, messages and logins are in `/var/www/mosque/data` on the server (`.data` on your computer, or `DATA_DIR`). New versions of the site never touch that folder. **Back it up**, because it is the only copy.
+- The panel needs a server with a disk. On Vercel the site works, but the panel does not.
+
+Fundraising progress, bank details and the appeal video stay hidden until real values are added.
+
+Prayer times are read every hour from the timetable on imcgreenock.co.uk (`src/lib/timetable.ts`), with a saved copy in `src/content/timetable.json` if that page cannot be reached. That timetable is calculated for London, without British Summer Time. When that page has no times for a date, the site repeats the times of the same date a year earlier. A yearly file added in the panel under Prayer times comes before both. Add one before moving the domain to this site, because the old page will be gone.
 
 ## Switch features on
 
 The site runs without any settings. Copy the names from `.env.example` into Vercel under Project > Settings > Environment Variables, then redeploy.
 
 - **Card donations:** `STRIPE_SECRET_KEY`. Start with a test key. Until it is set, the donation page asks people to email or call.
-- **Contact and volunteer forms:** Supabase, Resend, or both. Until one is set, the forms tell people to phone or email. The Supabase tables are in `supabase/schema.sql`.
+- **Contact and volunteer forms:** on the server, messages are kept in the panel. Supabase, Resend, or both can be added to send them elsewhere too. The Supabase tables are in `supabase/schema.sql`.
 - **Web address:** `NEXT_PUBLIC_SITE_URL`, once the domain is connected.
 
 ## Hosting on your own server

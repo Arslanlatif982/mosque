@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Photo } from "@/content/site";
+import type { Photo } from "@/content/schema";
 
 /** Three mihrab-shaped windows onto the new building designs. */
 export function Arcade({ images }: { images: Photo[] }) {

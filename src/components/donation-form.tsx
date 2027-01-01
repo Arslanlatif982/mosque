@@ -2,9 +2,14 @@
 import { useActionState, useState } from "react";
 import { LockKeyhole } from "lucide-react";
 import { startDonation } from "@/app/actions";
-import { appeal, site } from "@/content/site";
 
-export function DonationForm({ open, initialAmount, initialCause }: { open: boolean; initialAmount: string; initialCause: string }) {
+export function DonationForm({ open, initialAmount, initialCause, appeal, email, phone, phoneLink }: {
+  appeal: { amounts: number[]; future: string; general: string };
+  email: string;
+  phone: string;
+  phoneLink: string;
+  open: boolean; initialAmount: string; initialCause: string;
+}) {
   const preset = appeal.amounts.map(String).includes(initialAmount);
   const [choice, setChoice] = useState(preset ? initialAmount : "other");
   const [custom, setCustom] = useState("");
@@ -14,8 +19,8 @@ export function DonationForm({ open, initialAmount, initialCause }: { open: bool
 
   const amount = choice === "other" ? custom : choice;
   const label = `${amount ? ` £${amount}` : ""}${frequency === "monthly" ? " a month" : ""}`;
-  const causeTitle = appeal.causes.find((c) => c.id === cause)?.title;
-  const mail = `mailto:${site.email}?subject=${encodeURIComponent(`Donation: ${causeTitle}`)}&body=${encodeURIComponent(`Assalamu Alaikum,\n\nI would like to give${label || " a donation"} to the ${causeTitle}. Please let me know how to pay.\n`)}`;
+  const causeTitle = cause === "general" ? appeal.general : appeal.future;
+  const mail = `mailto:${email}?subject=${encodeURIComponent(`Donation: ${causeTitle}`)}&body=${encodeURIComponent(`Assalamu Alaikum,\n\nI would like to give${label || " a donation"} to the ${causeTitle}. Please let me know how to pay.\n`)}`;
 
   return (
     <form action={action} className="card donation-form" id="give" aria-label="Donation">
@@ -48,7 +53,8 @@ export function DonationForm({ open, initialAmount, initialCause }: { open: bool
       <label className="field">
         Where your gift goes
         <select name="cause" value={cause} onChange={(e) => setCause(e.target.value)}>
-          {appeal.causes.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
+          <option value="future">{appeal.future}</option>
+          <option value="general">{appeal.general}</option>
         </select>
       </label>
 
@@ -68,7 +74,7 @@ export function DonationForm({ open, initialAmount, initialCause }: { open: bool
         <div className="give-by-hand">
           <p>Online card payments are not open yet. Email or call the centre and we will arrange your gift with you.</p>
           <a className="button gold wide" href={mail}>Email us to give{label}</a>
-          <a className="button outline wide" href={site.phoneHref}>Call {site.phone}</a>
+          <a className="button outline wide" href={phoneLink}>Call {phone}</a>
         </div>
       )}
     </form>

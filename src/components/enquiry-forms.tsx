@@ -2,7 +2,6 @@
 import { useActionState, useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { sendContact, sendVolunteer, type FormState } from "@/app/actions";
-import { site } from "@/content/site";
 
 function EnquiryForm({ action, label, button, children }: {
   action: (s: FormState, f: FormData) => Promise<FormState>;
@@ -34,9 +33,9 @@ function EnquiryForm({ action, label, button, children }: {
   );
 }
 
-export function ContactForm() {
+export function ContactForm({ title }: { title: string }) {
   return (
-    <EnquiryForm action={sendContact} label="Send us a message" button="Send message">
+    <EnquiryForm action={sendContact} label={title} button="Send message">
       <div className="pair">
         <label className="field">First name<input name="firstName" required maxLength={100} autoComplete="given-name" /></label>
         <label className="field">Last name<input name="lastName" required maxLength={100} autoComplete="family-name" /></label>
@@ -48,7 +47,7 @@ export function ContactForm() {
   );
 }
 
-export function VolunteerForm() {
+export function VolunteerForm({ areas, consents, policy }: { areas: string[]; consents: string[]; policy: string }) {
   return (
     <EnquiryForm action={sendVolunteer} label="Volunteer application" button="Send application">
       <div className="pair">
@@ -60,7 +59,7 @@ export function VolunteerForm() {
       <fieldset>
         <legend>Which areas would you like to assist with?</legend>
         <div className="checks">
-          {site.volunteerAreas.map((a) => (
+          {areas.map((a) => (
             <label className="check" key={a}><input type="checkbox" name="areas" value={a} />{a}</label>
           ))}
         </div>
@@ -77,8 +76,8 @@ export function VolunteerForm() {
       <label className="field">Comments (optional)<textarea name="comments" maxLength={4000} rows={3} /></label>
       <fieldset>
         <legend>Terms of service</legend>
-        <p><a href={site.volunteerPolicy} target="_blank" rel="noreferrer">Read the Volunteer Policy (PDF)</a></p>
-        {site.consents.map((c, i) => (
+        <p><a href={policy} target="_blank" rel="noreferrer">Read the Volunteer Policy (PDF)</a></p>
+        {consents.map((c, i) => (
           <label className="check" key={c}><input type="checkbox" name={`consent${i}`} required />{c}</label>
         ))}
       </fieldset>

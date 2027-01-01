@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import type { Photo } from "@/content/site";
+import type { Photo } from "@/content/schema";
 
 export function Gallery({ images, variant = "photos" }: { images: Photo[]; variant?: "photos" | "designs" | "tall" }) {
   const dialog = useRef<HTMLDialogElement>(null);

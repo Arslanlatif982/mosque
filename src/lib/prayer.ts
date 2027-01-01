@@ -1,4 +1,13 @@
-import type { PrayerDay } from "@/content/site";
+export const prayers = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
+
+export type PrayerDay = {
+  /** YYYY-MM-DD */
+  date: string;
+  hijri: string;
+  midnight: string;
+  /** 24-hour HH:MM. Sunrise has no iqamah. */
+  times: { name: string; begins: string; iqamah?: string }[];
+};
 
 /** Date (YYYY-MM-DD) and time (HH:MM) in Greenock, whatever the visitor's own time zone. */
 export function londonNow(now = new Date()) {

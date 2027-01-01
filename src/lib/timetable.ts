@@ -1,24 +1,23 @@
-import type { PrayerDay } from "@/content/site";
+import { after } from "next/server";
 import saved from "@/content/timetable.json";
-import { londonNow } from "@/lib/prayer";
+import { londonNow, type PrayerDay } from "@/lib/prayer";
+import type { TimetableRow } from "@/lib/timetable-file";
 
 /** The page this site matches. A correction made there appears here within an hour. */
 export const TIMETABLE_URL = "https://imcgreenock.co.uk/prayer-times/";
 
-/** Date, hijri date, then the twelve times in the order of the original table's columns. */
-type Row = string[];
 
-const toDay = ([date, hijri, fajr, fajrIq, sunrise, dhuhr, dhuhrIq, asr, asrIq, maghrib, maghribIq, isha, ishaIq, midnight]: Row): PrayerDay => ({
+const toDay = ([date, hijri, fajr, fajrIq, sunrise, dhuhr, dhuhrIq, asr, asrIq, maghrib, maghribIq, isha, ishaIq, midnight]: TimetableRow): PrayerDay => ({
   date: date!,
   hijri: hijri!,
   midnight: midnight!,
   times: [
-    { name: "Fajr", begins: fajr!, iqamah: fajrIq },
+    { name: "Fajr", begins: fajr!, iqamah: fajrIq || undefined },
     { name: "Sunrise", begins: sunrise! },
-    { name: "Dhuhr", begins: dhuhr!, iqamah: dhuhrIq },
-    { name: "Asr", begins: asr!, iqamah: asrIq },
-    { name: "Maghrib", begins: maghrib!, iqamah: maghribIq },
-    { name: "Isha", begins: isha!, iqamah: ishaIq },
+    { name: "Dhuhr", begins: dhuhr!, iqamah: dhuhrIq || undefined },
+    { name: "Asr", begins: asr!, iqamah: asrIq || undefined },
+    { name: "Maghrib", begins: maghrib!, iqamah: maghribIq || undefined },
+    { name: "Isha", begins: isha!, iqamah: ishaIq || undefined },
   ],
 });
 
@@ -44,9 +43,8 @@ export function parseTimetable(html: string): PrayerDay[] {
   return days;
 }
 
-const options = { next: { revalidate: 3600 } };
 async function load(init?: RequestInit) {
-  const res = await fetch(TIMETABLE_URL, { ...init, ...options, signal: AbortSignal.timeout(20_000) });
+  const res = await fetch(TIMETABLE_URL, { ...init, cache: "no-store", signal: AbortSignal.timeout(20_000) });
   if (!res.ok) throw new Error(`Timetable page returned ${res.status}`);
   return res.text();
 }
@@ -72,8 +70,10 @@ async function live() {
 export function cover(days: PrayerDay[], today: string): PrayerDay[] {
   const year = Number(today.slice(0, 4));
   const known = new Set(days.map((d) => d.date));
+  // When two years are known, the later one is copied.
+  const newest = [...new Map([...days].sort((a, b) => a.date.localeCompare(b.date)).map((d) => [d.date.slice(5), d])).values()];
   const copy = (y: number, only: string) =>
-    days
+    newest
       .filter((d) => d.date.slice(5).startsWith(only))
       .map((d) => ({ ...d, date: `${y}-${d.date.slice(5)}`, hijri: "" }))
       .filter((d) => !known.has(d.date));
@@ -82,8 +82,25 @@ export function cover(days: PrayerDay[], today: string): PrayerDay[] {
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 
-export const savedTimetable = () => (saved as Row[]).map(toDay);
+export const savedTimetable = () => (saved as TimetableRow[]).map(toDay);
 
-export async function getTimetable() {
-  return cover((await live()) ?? savedTimetable(), londonNow().date);
+const HOUR = 3_600_000;
+const RETRY = 5 * 60_000;
+let known: PrayerDay[] | null = null;
+let checkAfter = 0;
+
+/** Days added in the panel come first. Answers at once with the latest known times, and checks the original page again in the background every hour. */
+export async function getTimetable(own: TimetableRow[]) {
+  if (Date.now() >= checkAfter) {
+    checkAfter = Date.now() + RETRY;
+    const check = live().then((days) => {
+      if (!days) return;
+      known = days;
+      checkAfter = Date.now() + HOUR;
+    });
+    after(check);
+  }
+  const added = new Set(own.map((r) => r[0]));
+  const others = (known ?? savedTimetable()).filter((d) => !added.has(d.date));
+  return cover([...others, ...own.map(toDay)], londonNow().date);
 }

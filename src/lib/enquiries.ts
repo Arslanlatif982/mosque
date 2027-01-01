@@ -1,5 +1,6 @@
 import "server-only";
-import { site } from "@/content/site";
+import { keepMessage } from "./messages";
+import { canStore, getContent } from "./store";
 
 type Enquiry = {
   table: "contact_submissions" | "volunteer_submissions";
@@ -19,10 +20,11 @@ async function post(url: string, headers: Record<string, string>, body: unknown)
   if (!res.ok) throw new Error(`${new URL(url).host} answered ${res.status}`);
 }
 
-/** Saves and emails an enquiry, using whichever services are set up. True if at least one worked. */
+/** Keeps an enquiry for the panel, and sends it to any other service that is set up. True if at least one worked. */
 export async function deliver({ table, row, subject, text, replyTo }: Enquiry) {
   const env = process.env;
   const jobs: Promise<void>[] = [];
+  if (canStore()) jobs.push(keepMessage({ subject, text, replyTo }));
   if (env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY) {
     const key = env.SUPABASE_SERVICE_ROLE_KEY;
     jobs.push(
@@ -34,12 +36,12 @@ export async function deliver({ table, row, subject, text, replyTo }: Enquiry) {
       post(
         "https://api.resend.com/emails",
         { Authorization: `Bearer ${env.RESEND_API_KEY}` },
-        { from: env.ENQUIRY_EMAIL_FROM, to: env.ENQUIRY_EMAIL_TO || site.email, reply_to: replyTo, subject, text },
+        { from: env.ENQUIRY_EMAIL_FROM, to: env.ENQUIRY_EMAIL_TO || (await getContent()).general.email, reply_to: replyTo, subject, text },
       ),
     );
   }
   const results = await Promise.allSettled(jobs);
   for (const r of results) if (r.status === "rejected") console.error("Enquiry delivery failed:", r.reason);
-  if (!jobs.length) console.error("Enquiry not delivered: set up Supabase or Resend.");
+  if (!jobs.length) console.error("Enquiry not delivered: this host keeps no files, so set up Supabase or Resend.");
   return results.some((r) => r.status === "fulfilled");
 }
